@@ -1,11 +1,13 @@
 /* ---------- hero ---------- */
 .h-hero { position: relative; min-height: max(800px, 100svh); display: grid; align-items: center; padding: calc(var(--nav-h) + 40px) 0 150px; overflow: clip; }
 .h-hero-sun { width: min(62vw, 760px); aspect-ratio: 1; right: max(-8vw, -120px); top: 50%; transform: translateY(-52%); opacity: 0.92; }
-.h-branch { position: absolute; left: -2vw; top: calc(var(--nav-h) - 10px); width: min(46vw, 560px); pointer-events: none; opacity: 0.95; }
 .h-dragon-rest { position: absolute; right: min(16vw, 230px); top: 41%; width: 1px; height: 1px; }
 .h-hero-in { position: relative; display: grid; gap: 22px; justify-items: start; }
 .h-crest { position: relative; z-index: 1; width: min(620px, 49vw); line-height: 0; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); }
-.h-hero-in > .eyebrow { max-width: min(620px, 49vw); }
+.h-presenter { position: relative; z-index: 5; display: flex; justify-self: start; align-items: center; gap: clamp(10px, 1.4vw, 16px); width: min(760px, 100%); }
+.h-presenter .eyebrow { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; margin: 0; font-size: clamp(19px, 1.7vw, 24px); letter-spacing: 0.16em; }
+.h-presenter .eyebrow::before { display: none; }
+.h-presenter img { display: block; order: -1; flex: 0 0 auto; width: clamp(48px, 5.2vw, 68px); height: auto; object-fit: contain; }
 .h-crest img { width: 100%; height: auto; }
 .h-date { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .h-date > span:first-child { font-family: var(--f-head); font-weight: 600; font-size: clamp(24px, 3vw, 36px); letter-spacing: 0.04em; }
@@ -104,10 +106,11 @@
 @media (max-width: 760px) {
   .h-hero { min-height: 0; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(230px, 49vw, 380px); }
   .h-crest { width: min(620px, 100%); margin-bottom: 200px; }
-  .h-hero-in > .eyebrow { max-width: 100%; font-size: 10px; letter-spacing: 0.2em; }
+  .h-presenter { max-width: 100%; gap: 12px; }
+  .h-presenter .eyebrow { max-width: none; font-size: 15px; letter-spacing: 0.12em; }
+  .h-presenter img { width: clamp(42px, 12vw, 56px); }
   .h-dragon-rest { right: 12vw; top: calc(var(--nav-h) + 230px + 50vw); }
   .h-hero-sun { width: 92vw; right: -30vw; top: 22%; opacity: 0.7; }
-  .h-branch { width: 78vw; }
   .sch-path { flex-direction: column; align-items: stretch; gap: 26px; padding-bottom: 20px; }
   .sch-path li { transform: none !important; display: flex; }
   .sch-path li:nth-child(odd) { justify-content: flex-start; padding-left: 4vw; }

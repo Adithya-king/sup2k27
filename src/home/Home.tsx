@@ -7,7 +7,7 @@ import DragonTrail from '../dragon/LazyDragonTrail';
 import SiteNav from '../site/SiteNav';
 import { useGo, siteHref } from '../site/nav';
 import SiteFooter from '../site/SiteFooter';
-import { Countdown, SakuraBranch } from '../site/Ornaments';
+import { Countdown } from '../site/Ornaments';
 import { CentralEventsGrid, Committee, SchoolsPath } from '../site/Sections';
 import { SakuraCanvas } from '../components/SakuraCanvas';
 import { FEES, FEST } from '../data/festival';
@@ -62,10 +62,17 @@ export default function Home() {
           <meta itemProp="location" content="Siddhartha Academy of Higher Education, Vijayawada" />
           <meta itemProp="url" content="https://supragna2k27.in/" />
           <div className="sun h-hero-sun" aria-hidden="true" />
-          <SakuraBranch className="h-branch" />
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
           <div className="wrap h-hero-in" data-enter>
-            <p className="eyebrow">Siddhartha Academy of Higher Education presents</p>
+            <div className="h-presenter">
+              <p className="eyebrow">Siddhartha Academy of Higher Education presents</p>
+              <img
+                src={siteHref('/images/sahe-academy-logo.png')}
+                width={419}
+                height={477}
+                alt="Siddhartha Academy of Higher Education, Vijayawada"
+              />
+            </div>
             <h1 className="h-crest">
               <img src="/images/japanese-v2/logo.webp"
                 srcSet={`${siteHref('/images/japanese-v2/logo-620.webp')} 620w, ${siteHref('/images/japanese-v2/logo.webp')} 1774w`}
