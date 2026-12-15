@@ -36,6 +36,7 @@ export default function Registration() {
           <a key={fee.id} className={params.get('pass') === fee.id ? 'rg-opt is-on' : 'rg-opt'} href={CAMPX_REGISTRATION[fee.id].url}>
             <span className="rg-opt-label">{fee.label}</span>
             <span className="rg-opt-price">₹{fee.price}</span>
+            <span>Up to {fee.id === '1-day' ? 3 : 5} events</span>
             <img className="rg-campx-qr" src={CAMPX_REGISTRATION[fee.id].qr} width={224} height={224} alt="" />
             <span>Continue to CampX <span aria-hidden="true">→</span></span>
           </a>
