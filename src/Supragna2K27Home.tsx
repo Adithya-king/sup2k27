@@ -61,7 +61,7 @@ export default function Supragna2K27Home({
         <meta property="og:url" content="https://supragna2k27.in/" />
         <meta
           property="og:image"
-          content="https://supragna2k27.in/logo2.png"
+          content="https://supragna2k27.in/favicon.png"
         />
         <meta property="og:site_name" content="SUPRAGNA2K27" />
         {/* Twitter Card */}
@@ -76,7 +76,7 @@ export default function Supragna2K27Home({
         />
         <meta
           name="twitter:image"
-          content="https://supragna2k27.in/logo2.png"
+          content="https://supragna2k27.in/favicon.png"
         />
         <meta name="twitter:url" content="https://x.com/supragna_2k27" />
         <meta name="twitter:site" content="@supragna_2k27" />
