@@ -1,10 +1,8 @@
 import PageMetadata from '../../site/PageMetadata';
 import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FiPhone } from 'react-icons/fi';
 import PageShell from '../../site/PageShell';
 import { FEES } from '../../data/festival';
-import { SPONSOR_PHONE } from '../../data/payment';
 import { registrationContext } from '../../data/registrationContext';
 import oneDayQr from './campx-one-day.jpg';
 import twoDaysQr from './campx-two-days.jpg';
@@ -48,16 +46,6 @@ export default function Registration() {
   const sponsorship = (
     <div className="wrap">
       <div className="rg-main">
-        <div className="frame rg-done">
-          <span className="tag">Sponsorship</span>
-          <h2 className="h-lg">Partner with SUPRAGNA 2K27</h2>
-          <p className="lede">
-            Call the sponsorship team to discuss your package.
-          </p>
-          <div className="rg-actions">
-            <a className="btn rg-call" href={`tel:${SPONSOR_PHONE.tel}`}><FiPhone aria-hidden="true" /> Call {SPONSOR_PHONE.display}</a>
-          </div>
-        </div>
         <BankDetails />
       </div>
     </div>

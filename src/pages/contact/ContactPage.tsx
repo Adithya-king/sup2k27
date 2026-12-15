@@ -7,7 +7,7 @@ import contacts from './components/contactGallery/contacts';
 import '../../home/home.css';
 import '../inner.css';
 
-const EMAIL = contacts[0]?.email ?? 'contact@supragna2k27.in';
+const EMAIL = contacts[0]?.email ?? 'supragna2027@siddhartha.edu.in';
 
 function ContactPhone({ phone, name }: { phone: string; name: string }) {
   return <a className="ct-phone" href={`tel:+91${phone}`} aria-label={`Call ${name} at +91 ${phone}`}>+91 {phone.slice(0, 5)} {phone.slice(5)}</a>;
