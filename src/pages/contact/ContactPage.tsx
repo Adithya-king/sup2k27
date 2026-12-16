@@ -1,70 +1,44 @@
 import PageMetadata from '../../site/PageMetadata';
 import PageShell from '../../site/PageShell';
 import { SocialIcon } from '../../site/SiteFooter';
-import { COMMITTEE, SOCIALS } from '../../data/festival';
-import { STUDENT_CONTACTS, COORDINATOR_PHONES, FINANCIAL_COORDINATOR } from '../../data/contactDetails';
+import { SOCIALS } from '../../data/festival';
+import { QUERY_CONTACTS } from '../../data/contactDetails';
 import contacts from './components/contactGallery/contacts';
+import ContactPhone from './ContactPhone';
 import '../../home/home.css';
 import '../inner.css';
 
 const EMAIL = contacts[0]?.email ?? 'supragna2027@siddhartha.edu.in';
 
-function ContactPhone({ phone, name }: { phone: string; name: string }) {
-  return <a className="ct-phone" href={`tel:+91${phone}`} aria-label={`Call ${name} at +91 ${phone}`}>+91 {phone.slice(0, 5)} {phone.slice(5)}</a>;
-}
-
 export default function ContactPage() {
   return (
     <PageShell kanji="便" eyebrow="Contact" title={<>Write <span className="gold">to us</span></>}
-      lede="Questions about events, registration or partnering with the festival.">
+      lede="Get in touch with the SUPRAGNA 2K27 team.">
       <PageMetadata>
         <title>Contact | SUPRAGNA 2K27</title>
-        <meta name="description" content="Contact the SUPRAGNA 2K27 organising team at Siddhartha Academy of Higher Education, Vijayawada." />
+        <meta name="description" content="Email the SUPRAGNA 2K27 team or call a query contact." />
       </PageMetadata>
       <section className="sp-section">
-        <div className="wrap ct-grid">
-          <div className="ct-people">
-          <div className="frame ct-card">
-            <span className="tag">Email</span>
+        <div className="wrap ct-grid ct-contact-grid">
+          <section className="frame ct-card">
+            <h2 className="tag">Email</h2>
             <a className="ct-big" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <span className="tag">Follow</span>
+            <h3 className="tag">Follow</h3>
             <div className="socials">
               {SOCIALS.map(s => <a key={s.id} href={s.href} target="_blank" rel="noreferrer"><SocialIcon id={s.id} /> {s.handle}</a>)}
             </div>
-            <span className="tag">Venue</span>
+            <h3 className="tag">Venue</h3>
             <p className="ct-venue">Siddhartha Academy of Higher Education<br />Kanuru, Vijayawada, Andhra Pradesh</p>
             <a className="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Siddhartha+Academy+of+Higher+Education+Vijayawada" target="_blank" rel="noreferrer">See the area</a>
-          </div>
-          <div className="cm-block">
-            <span className="tag">Student team</span>
-            <ul className="ct-team">{STUDENT_CONTACTS.map(c => <li key={c.name}>
+          </section>
+          <section className="frame ct-card ct-queries">
+            <h2 className="tag">Queries</h2>
+            <p className="ct-description">For questions about events, registration or the festival, call either contact below.</p>
+            <ul className="ct-team">{QUERY_CONTACTS.map(c => <li key={c.name}>
               <span className="ct-student-name">{c.name}</span>
               <ContactPhone phone={c.phone} name={c.name} />
             </li>)}</ul>
-          </div>
-          </div>
-          <div className="ct-people">
-            <div className="cm-block">
-              <span className="tag">Convener</span>
-              <p className="cm-name">{COMMITTEE.convener.name}</p><p className="cm-role">{COMMITTEE.convener.role}</p>
-              <span className="tag" style={{ marginTop: 24 }}>Co-Convener</span>
-              <p className="cm-name">{COMMITTEE.coConvener.name}</p><p className="cm-role">{COMMITTEE.coConvener.role}</p>
-            </div>
-            <div className="cm-block">
-              <span className="tag">Financial Coordinator</span>
-              <p className="cm-name">{FINANCIAL_COORDINATOR.name}</p>
-              <p className="cm-role">{FINANCIAL_COORDINATOR.role}</p>
-            </div>
-            <div className="cm-block">
-              <span className="tag">Central Coordinators</span>
-              <div className="ct-coordinators">
-                {COMMITTEE.coordinators.map(p => <div className="ct-person" key={p.name}>
-                  <p className="cm-name">{p.name}</p><p className="cm-role">{p.role}</p>
-                  {COORDINATOR_PHONES[p.name] && <ContactPhone phone={COORDINATOR_PHONES[p.name]} name={p.name} />}
-                </div>)}
-              </div>
-            </div>
-          </div>
+          </section>
         </div>
       </section>
     </PageShell>

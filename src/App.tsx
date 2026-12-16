@@ -1,3 +1,4 @@
+import { resetScrollPosition } from './utils/scrollController';
 import PageMetadata from './site/PageMetadata';
 import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
@@ -16,6 +17,7 @@ const PhonePageTransition = lazy(() => import("./transition/MobileTransition").c
 const DesktopPageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
 const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
 const Contact = lazy(() => import("./pages/contact/ContactPage"));
+const Support = lazy(() => import("./pages/support/SupportPage"));
 const ComingSoon = lazy(() => import("./pages/comingSoon/ComingSoon"));
 
 import useCanonicalUrl from "./UseCanonicalUrl";
@@ -31,6 +33,7 @@ const routeImports = {
   home: () => import("./home/Home"),
   aboutus: () => import("./pages/aboutus/AboutUs"),
   contact: () => import("./pages/contact/ContactPage"),
+  support: () => import("./pages/support/SupportPage"),
   comingSoon: () => import("./pages/comingSoon/ComingSoon"),
   events: () => import("./events/EventsHub"),
   register: () => import("./pages/registration/Registration"),
@@ -68,6 +71,7 @@ const pageList = [
   "events",
   "aboutus",
   "contact",
+  "support",
   "brochure",
   "sponsors",
   "mediaPartners",
@@ -113,7 +117,7 @@ export default function App() {
 
   const revealDestination = useCallback((route: string) => {
     if (!handingOff.current || route !== nextRoute.current) return;
-    window.scrollTo(0, 0);
+    resetScrollPosition();
     handingOff.current = false;
     nextRoute.current = null;
     setDoorPLPercentageLoaded(0);
@@ -167,7 +171,7 @@ export default function App() {
       void preloadRoute(path).then(() => {
         if (request !== navigationRequest.current) return;
         startTransition(() => navigate(path, { state: { startAnimation: true } }));
-        window.scrollTo(0, 0);
+        resetScrollPosition();
       }).catch(() => { if (request === navigationRequest.current) setRouteError(true); });
     } else {
       nextRoute.current = path;
@@ -295,6 +299,7 @@ export default function App() {
 
       {!isPreloading && currentPage === "aboutus" && <AboutUs />}
       {!isPreloading && currentPage === "contact" && <Contact />}
+      {!isPreloading && currentPage === "support" && <Support />}
       {!isPreloading && currentPage === "brochure" && <Brochure />}
       {!isPreloading && currentPage === "gallery" && <Gallery />}
       {!isPreloading && currentPage === "comingSoon" && <ComingSoon />}
