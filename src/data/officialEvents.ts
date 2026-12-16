@@ -1,6 +1,8 @@
 import type { CompetitionEvent, DepartmentItem } from './engineeringDepartments';
 
 const TBA = 'To be announced';
+// Mechanical and Robo War times, venues and student contacts were supplied in
+// "supragna 2k27 event shedule.docx"; that schedule does not specify an event date.
 const SOURCES = {
   mba: 'SOM Events  2K27.docx',
   mca: 'LIST OF EVENTS FOR SUPRAGNA-MCA-27.pdf',
@@ -126,6 +128,8 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
     description: 'Mechanical Engineering competitions cover technical quizzes, AutoCAD drafting, engine assembly, impromptu speaking and lathe machining.',
     events: [
       event(SOURCES.me, 'me-1', 'Technical Quiz', 'A team quiz testing retained knowledge, academic fundamentals and awareness of the world around you.', {
+        schedule: '11:00 AM', venue: 'Room 215',
+        coordinators: [student('A. Jaisumedh', '9553495788')],
         teamSize: 'Up to 3 members', rules: [
           'A filtering exam on basics and general subjects precedes the quiz.',
           'Round 1 is a pass round with three sub-rounds; each team receives three questions.',
@@ -136,6 +140,8 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
         ],
       }),
       event(SOURCES.me, 'me-2', '2D Drafting (AutoCAD)', 'Draft the supplied engineering drawings in AutoCAD. Two rounds test drafting speed, accuracy and the ability to solve an on-the-spot design problem.', {
+        schedule: '11:00 AM', venue: 'CAD Lab 2',
+        coordinators: [student('D. Anirudh', '9346687353')],
         category: 'Design & Build', teamSize: 'Individual', rules: [
           'AutoCAD is the only permitted drafting software.',
           'Round 1 tests speed and accuracy. Draw as many of the specified features of the supplied 2D engineering drawings as possible within the time limit.',
@@ -145,12 +151,18 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
         ],
       }),
       event(SOURCES.me, 'me-3', 'Screw It', 'Put your automobile knowledge and mechanical skills to the test by assembling the supplied engine parts.', {
+        schedule: '11:00 AM', venue: 'Heat Transfer Lab',
+        coordinators: [student('T. Pavan', '8688194488')],
         category: 'Design & Build', teamSize: 'Up to 3 members', rules: ['Assemble the supplied engine parts within 15 minutes.', 'The team completing the task in the least time wins.', 'The judge’s decision is final.'],
       }),
       event(SOURCES.me, 'me-4', 'JAM (Just A Minute)', 'Speak for sixty seconds without hesitation, repetition or deviation in this impromptu speaking challenge.', {
+        schedule: '11:00 AM', venue: 'Room 217A',
+        coordinators: [student('R. Tharakasai', '9493541351')],
         category: 'Cultural', teamSize: 'Individual', rules: ['Select a topic by drawing a chit from a bowl.', 'Preparation time: 30 seconds.', 'Speaking time: exactly one minute.', 'Cover as many relevant points as possible without deviating from the topic.', 'Judging considers confidence, voice clarity, relevance, body language and eye contact.', 'The jury’s decision is final.'],
       }),
       event(SOURCES.me, 'me-5', 'Lathe War', 'Demonstrate machining skills through lathe operations such as turning, facing and tapering.', {
+        schedule: '11:00 AM', venue: 'Machines Lab',
+        coordinators: [student('V. Seshu Reddy', '8008033618')],
         category: 'Design & Build', teamSize: 'Up to 2 members', rules: ['Machine the material provided by the organisers.', 'Complete the job within 15 minutes; accuracy is also assessed.', 'The judges’ decision is final.'],
       }),
     ],
@@ -164,6 +176,8 @@ export const OFFICIAL_CENTRAL_EVENTS: Record<string, CompetitionEvent> = {
     coordinators: [student('Nirajan Kumar', '9063950454'), student('Daya Kiran', '8328470699')],
   }),
   'robo-war': event(SOURCES.me, 'robo-war', 'Robo War', 'Design a manually controlled robot capable of fighting and knocking out the opponent robot in a two-minute combat round.', {
+    schedule: '11:00 AM', venue: 'Mechanical Department Corridor',
+    coordinators: [student('V. Abhishek', '8341943722'), student('Syed Althaf', '9492293312')],
     category: 'Robotics / Combat', tagline: 'Design, control and compete', teamSize: 'Up to 5 members; mixed-college teams permitted',
     rules: [
       'Movement: wheels only. Jumping, hopping and flying are not allowed.',
