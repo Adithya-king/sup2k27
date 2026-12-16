@@ -56,3 +56,8 @@
 .ct-person { display: grid; gap: 5px; }
 .ct-person .cm-name { margin-top: 0; }
 @media (max-width: 520px) { .ct-team { grid-template-columns: 1fr; } }
+
+.ct-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.ct-contact-grid .ct-team { grid-template-columns: 1fr; }
+.ct-contact-grid h2.tag { margin: 0; }
+@media (max-width: 760px) { .ct-contact-grid { grid-template-columns: 1fr; } }

@@ -20,3 +20,7 @@ export const FINANCIAL_COORDINATOR = {
   name: 'Dr. K. Sita Kumari',
   role: 'Associate Professor, AI',
 };
+
+const QUERY_NAMES = ['Karthikeyan A.', 'Teja I'];
+export const QUERY_CONTACTS = STUDENT_CONTACTS.filter(c => QUERY_NAMES.includes(c.name));
+export const SUPPORT_STUDENT_CONTACTS = STUDENT_CONTACTS.filter(c => !QUERY_NAMES.includes(c.name));
