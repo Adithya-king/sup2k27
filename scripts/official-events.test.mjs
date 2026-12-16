@@ -62,10 +62,22 @@ test('official replacements retain departments and leave unrelated events unchan
 test('the actual public school and central exports use the supplied lists', () => {
   const actual=[...engineeringDepartmentsData,...scienceDepartmentsData,...managementDepartmentsData];
   for(const [id,official] of Object.entries(departments))assert.equal(actual.find(d=>d.id===id)?.events,official.events,`${id}: public data must use the official list`);
-  assert.equal(engineeringDepartmentsData.reduce((n,d)=>n+d.events.length,0),26);
+  assert.equal(engineeringDepartmentsData.reduce((n,d)=>n+d.events.length,0),28);
   assert.equal(scienceDepartmentsData.reduce((n,d)=>n+d.events.length,0),7);
   assert.equal(managementDepartmentsData[0].events.length,6);
   assert.equal(CENTRAL_EVENTS.length,7);
   assert.equal(CENTRAL_EVENTS.find(e=>e.id==='gatequest').eligibility,central.gatequest.eligibility);
   assert.deepEqual(CENTRAL_EVENTS.find(e=>e.id==='robo-war').rules,central['robo-war'].rules);
+});
+
+test('AI technical events retain the supplied order and lab assignments', () => {
+  const ai = engineeringDepartmentsData.find(d => d.id === 'ai');
+  assert.deepEqual(ai.events.map(e => [e.name, e.venue]), [
+    ['Hackathon', 'Lab 4'],
+    ['Data Detective', 'Lab 1'],
+    ['AI Escape Room', 'Lab 2'],
+    ['Mind Behind the Prompt', 'Lab 5'],
+    ['Data Heist', 'Lab 3'],
+  ]);
+  assert.equal(ai.events[3].teamSize, '2–3 members');
 });
