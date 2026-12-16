@@ -1,10 +1,12 @@
 /** Contact details supplied by the festival organiser for the public contact page. */
 export const STUDENT_CONTACTS = [
   { name: 'Chara Teja K', phone: '6309095469' },
+  { name: 'Dinesh P', phone: '8143016000' },
   { name: 'Ipsitha P', phone: '9676583697' },
   { name: 'Karthikeya K', phone: '7671960701' },
   { name: 'Karthikeyan A.', phone: '8331921553' },
   { name: 'Likhithsai V', phone: '9246193355' },
+  { name: 'Nikhil T', phone: '8977114648' },
   { name: 'Teja I', phone: '9246309791' },
   { name: 'Vamsi Krishna Ch.', phone: '8125605664' },
   { name: 'Venugopal V', phone: '8309899606' },
@@ -21,6 +23,6 @@ export const FINANCIAL_COORDINATOR = {
   role: 'Associate Professor, AI',
 };
 
-const QUERY_NAMES = ['Karthikeyan A.', 'Teja I'];
+const QUERY_NAMES = ['Dinesh P', 'Karthikeyan A.', 'Nikhil T', 'Teja I'];
 export const QUERY_CONTACTS = STUDENT_CONTACTS.filter(c => QUERY_NAMES.includes(c.name));
 export const SUPPORT_STUDENT_CONTACTS = STUDENT_CONTACTS.filter(c => !QUERY_NAMES.includes(c.name));

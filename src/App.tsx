@@ -1,3 +1,4 @@
+import { resetScrollPosition } from './utils/scrollController';
 import PageMetadata from './site/PageMetadata';
 import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
@@ -116,7 +117,7 @@ export default function App() {
 
   const revealDestination = useCallback((route: string) => {
     if (!handingOff.current || route !== nextRoute.current) return;
-    window.scrollTo(0, 0);
+    resetScrollPosition();
     handingOff.current = false;
     nextRoute.current = null;
     setDoorPLPercentageLoaded(0);
@@ -170,7 +171,7 @@ export default function App() {
       void preloadRoute(path).then(() => {
         if (request !== navigationRequest.current) return;
         startTransition(() => navigate(path, { state: { startAnimation: true } }));
-        window.scrollTo(0, 0);
+        resetScrollPosition();
       }).catch(() => { if (request === navigationRequest.current) setRouteError(true); });
     } else {
       nextRoute.current = path;
