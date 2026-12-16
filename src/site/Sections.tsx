@@ -92,11 +92,15 @@ export function Committee({ anchor }: { anchor?: number }) {
           </ul>
         </div>
         <div className="cm-split">
-          <div className="cm-block">
-            <span className="tag">Convener</span>
-            <p className="cm-name">{COMMITTEE.convener.name}</p><p className="cm-role">{COMMITTEE.convener.role}</p>
-            <span className="tag" style={{ marginTop: 28 }}>Co-Convener</span>
-            <p className="cm-name">{COMMITTEE.coConvener.name}</p><p className="cm-role">{COMMITTEE.coConvener.role}</p>
+          <div className="cm-block cm-conveners">
+            <div>
+              <span className="tag">Convener</span>
+              <p className="cm-name">{COMMITTEE.convener.name}</p><p className="cm-role">{COMMITTEE.convener.role}</p>
+            </div>
+            <div>
+              <span className="tag">Co-Convener</span>
+              <p className="cm-name">{COMMITTEE.coConvener.name}</p><p className="cm-role">{COMMITTEE.coConvener.role}</p>
+            </div>
           </div>
           <div className="cm-block">
             <span className="tag">Central Coordinators</span>

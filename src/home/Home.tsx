@@ -65,7 +65,10 @@ export default function Home() {
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
           <div className="wrap h-hero-in" data-enter>
             <div className="h-presenter">
-              <p className="eyebrow">Siddhartha Academy of Higher Education presents</p>
+              <p className="eyebrow">
+                <span>Siddhartha Academy of Higher Education</span>
+                <span className="h-presents">Presents</span>
+              </p>
               <img
                 src={siteHref('/images/sahe-academy-logo.png')}
                 width={419}
