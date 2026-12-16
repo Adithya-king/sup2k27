@@ -70,62 +70,69 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
     events: [
       {
         id: "ai-1",
-        name: "AI Odyssey: Model Building Hackathon",
-        category: "Flagship",
-        tagline: "Build Autonomous Multimodal Agents & Intelligent Pipelines",
-        prizePool: "₹40,000",
-        schedule: "Day 1 | 10:30 AM - 04:30 PM",
-        venue: "Turing Lab 1, Tech Block",
-        teamSize: "2 - 4 Members",
-        about: "Compete to develop multimodal AI workflows, fine-tuned domain models, and practical application pipelines with live latency and accuracy evaluation.",
-        rules: [
-          "Open-source models and standard inference tools are permitted.",
-          "Evaluation is based on model performance, reasoning benchmarks, and UI quality.",
-          "Final presentation with live demo required before the evaluation panel."
-        ],
-        coordinators: [
-          { name: "S. Harshitha", contact: "+91 94401 23891" },
-          { name: "P. Rohith", contact: "+91 81255 90123" }
-        ],
-        highlightBadge: "Flagship Event"
+        name: "Hackathon",
+        category: "Hackathon",
+        tagline: "",
+        prizePool: "To be announced",
+        schedule: "To be announced",
+        venue: "Lab 4",
+        teamSize: "To be announced",
+        about: "A technical hackathon for the AI department.",
+        rules: [],
+        coordinators: [],
       },
       {
         id: "ai-2",
-        name: "Neural Vision Challenge",
+        name: "Data Detective",
         category: "Technical",
-        tagline: "Computer Vision & Visual Pattern Recognition",
-        prizePool: "₹25,000",
-        schedule: "Day 2 | 11:00 AM - 02:00 PM",
-        venue: "Vision Computing Center",
-        teamSize: "1 - 3 Members",
-        about: "Develop real-time models to detect anomalies, track objects, and process high-speed image streams under variable lighting and noise constraints.",
-        rules: [
-          "Evaluation dataset provided at the start of the competition.",
-          "Standard GPU compute environments provided to all participants.",
-          "Submissions tested on unseen validation data."
-        ],
-        coordinators: [
-          { name: "M. Tanuja", contact: "+91 99890 44521" }
-        ]
+        tagline: "",
+        prizePool: "To be announced",
+        schedule: "To be announced",
+        venue: "Lab 1",
+        teamSize: "To be announced",
+        about: "Explore a provided dataset, identify patterns, and extract meaningful insights.",
+        rules: [],
+        coordinators: [],
       },
       {
         id: "ai-3",
-        name: "Data Viz Summit",
+        name: "AI Escape Room",
         category: "Technical",
-        tagline: "Analytical Storytelling from Complex Big Data",
-        prizePool: "₹20,000",
-        schedule: "Day 2 | 02:30 PM - 05:00 PM",
-        venue: "Seminar Hall 2",
-        teamSize: "1 - 2 Members",
-        about: "Transform complex real-world data dumps into interactive, high-clarity analytical dashboards that deliver actionable insights.",
-        rules: [
-          "Any modern visualization stack is accepted.",
-          "Judged on analytical accuracy, clarity, and visual presentation."
-        ],
-        coordinators: [
-          { name: "V. Sai Kumar", contact: "+91 89190 77412" }
-        ]
-      }
+        tagline: "",
+        prizePool: "To be announced",
+        schedule: "To be announced",
+        venue: "Lab 2",
+        teamSize: "To be announced",
+        about: "Solve puzzles, AI riddles, and logical challenges to escape within the time limit.",
+        rules: [],
+        coordinators: [],
+      },
+      {
+        id: "ai-4",
+        name: "Mind Behind the Prompt",
+        category: "Technical",
+        tagline: "",
+        prizePool: "To be announced",
+        schedule: "To be announced",
+        venue: "Lab 5",
+        teamSize: "2–3 members",
+        about: "Work in teams to achieve the closest match. The closest match wins.",
+        rules: [],
+        coordinators: [],
+      },
+      {
+        id: "ai-5",
+        name: "Data Heist",
+        category: "Technical",
+        tagline: "",
+        prizePool: "To be announced",
+        schedule: "To be announced",
+        venue: "Lab 3",
+        teamSize: "To be announced",
+        about: "Solve a fictional crime using data analytics and hidden clues.",
+        rules: [],
+        coordinators: [],
+      },
     ]
   },
   {
