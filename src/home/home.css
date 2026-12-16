@@ -4,8 +4,9 @@
 .h-dragon-rest { position: absolute; right: min(16vw, 230px); top: 41%; width: 1px; height: 1px; }
 .h-hero-in { position: relative; display: grid; gap: 22px; justify-items: start; }
 .h-crest { position: relative; z-index: 1; width: min(620px, 49vw); line-height: 0; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); }
-.h-presenter { position: relative; z-index: 5; display: flex; justify-self: start; align-items: center; gap: clamp(10px, 1.4vw, 16px); width: min(760px, 100%); }
-.h-presenter .eyebrow { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; margin: 0; font-size: clamp(19px, 1.7vw, 24px); letter-spacing: 0.16em; }
+.h-presenter { position: relative; z-index: 5; display: flex; justify-self: start; align-items: center; gap: clamp(10px, 1.4vw, 16px); width: fit-content; max-width: min(760px, 100%); }
+.h-presenter .eyebrow { display: block; flex: 0 1 auto; min-width: 0; width: max-content; max-width: 100%; margin: 0; font-size: clamp(19px, 1.7vw, 24px); letter-spacing: 0.16em; }
+.h-presenter .h-presents { display: block; text-align: center; }
 .h-presenter .eyebrow::before { display: none; }
 .h-presenter img { display: block; order: -1; flex: 0 0 auto; width: clamp(48px, 5.2vw, 68px); height: auto; object-fit: contain; }
 .h-crest img { width: 100%; height: auto; }
@@ -81,7 +82,10 @@
 .cm-block { display: grid; justify-items: start; align-content: start; padding: 26px 24px; border: 1px solid var(--line); background: rgba(13, 5, 6, 0.6); }
 .cm-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; width: 100%; }
 .cm-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cm-split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: start; }
+.cm-split { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.cm-conveners { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; }
+.cm-conveners > div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+.cm-split .cm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---------- sound toggle ---------- */
 .h-sound { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: rgba(13, 5, 6, 0.75); border: 1px solid var(--line); cursor: pointer; backdrop-filter: blur(6px); }
@@ -96,7 +100,7 @@
   .ce-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ce-grid .ce-wide { grid-column: span 2; }
   .cm-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cm-split, .h-fees-grid, .h-about-grid { grid-template-columns: 1fr; }
+  .h-fees-grid, .h-about-grid { grid-template-columns: 1fr; }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .sch-path .medallion { --size: min(168px, calc((100vw - 2 * var(--gutter) - 56px) / 5)); }
@@ -104,6 +108,9 @@
   .sch-path .medallion small { font-size: 9px; letter-spacing: 0.2em; }
 }
 @media (max-width: 760px) {
+  .cm-conveners { grid-template-columns: 1fr; gap: 20px; }
+  .cm-conveners > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+  .cm-split .cm-grid { grid-template-columns: 1fr; }
   .h-hero { min-height: 0; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(230px, 49vw, 380px); }
   .h-crest { width: min(620px, 100%); margin-bottom: 200px; }
   .h-presenter { max-width: 100%; gap: 12px; }
