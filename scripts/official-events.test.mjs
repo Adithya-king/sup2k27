@@ -26,9 +26,19 @@ test('all seven supplied documents are represented with complete event lists', (
   assert.equal(events.length,29);
   assert.equal(new Set(events.map(e=>e.sourceDocument)).size,7);
   assert.equal(new Set(events.map(e=>e.id)).size,29);
+  const mechanicalSchedule = {
+    'me-1': ['Room 215', ['9553495788']],
+    'me-2': ['CAD Lab 2', ['9346687353']],
+    'me-3': ['Heat Transfer Lab', ['8688194488']],
+    'me-4': ['Room 217A', ['9493541351']],
+    'me-5': ['Machines Lab', ['8008033618']],
+    'robo-war': ['Mechanical Department Corridor', ['8341943722', '9492293312']],
+  };
   for(const e of events){
-    assert.equal(e.schedule,'To be announced');
-    assert.equal(e.venue,'To be announced');
+    const scheduled = mechanicalSchedule[e.id];
+    assert.equal(e.schedule,scheduled ? '11:00 AM' : 'To be announced');
+    assert.equal(e.venue,scheduled ? scheduled[0] : 'To be announced');
+    if (scheduled) assert.deepEqual(e.coordinators.map(c=>c.contact), scheduled[1]);
     assert.equal(e.prizePool,'To be announced');
     for(const c of e.coordinators) assert(!c.contact || /^[6-9]\d{9}$/.test(c.contact),`${e.id}: malformed coordinator phone`);
   }
