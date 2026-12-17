@@ -1,4 +1,4 @@
-import { applyOfficialDepartment } from './officialEvents.ts';
+import { applyOfficialDepartment, OFFICIAL_DEPARTMENTS } from './officialEvents.ts';
 export interface CompetitionEvent {
   id: string;
   name: string;
@@ -67,73 +67,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 98480 22311",
       email: "ai.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "ai-1",
-        name: "Hackathon",
-        category: "Hackathon",
-        tagline: "",
-        prizePool: "To be announced",
-        schedule: "To be announced",
-        venue: "Lab 4",
-        teamSize: "To be announced",
-        about: "A technical hackathon for the AI department.",
-        rules: [],
-        coordinators: [],
-      },
-      {
-        id: "ai-2",
-        name: "Data Detective",
-        category: "Technical",
-        tagline: "",
-        prizePool: "To be announced",
-        schedule: "To be announced",
-        venue: "Lab 1",
-        teamSize: "To be announced",
-        about: "Explore a provided dataset, identify patterns, and extract meaningful insights.",
-        rules: [],
-        coordinators: [],
-      },
-      {
-        id: "ai-3",
-        name: "AI Escape Room",
-        category: "Technical",
-        tagline: "",
-        prizePool: "To be announced",
-        schedule: "To be announced",
-        venue: "Lab 2",
-        teamSize: "To be announced",
-        about: "Solve puzzles, AI riddles, and logical challenges to escape within the time limit.",
-        rules: [],
-        coordinators: [],
-      },
-      {
-        id: "ai-4",
-        name: "Mind Behind the Prompt",
-        category: "Technical",
-        tagline: "",
-        prizePool: "To be announced",
-        schedule: "To be announced",
-        venue: "Lab 5",
-        teamSize: "2–3 members",
-        about: "Work in teams to achieve the closest match. The closest match wins.",
-        rules: [],
-        coordinators: [],
-      },
-      {
-        id: "ai-5",
-        name: "Data Heist",
-        category: "Technical",
-        tagline: "",
-        prizePool: "To be announced",
-        schedule: "To be announced",
-        venue: "Lab 3",
-        teamSize: "To be announced",
-        about: "Solve a fictional crime using data analytics and hidden clues.",
-        rules: [],
-        coordinators: [],
-      },
-    ]
+    events: OFFICIAL_DEPARTMENTS["ai"].events
   },
   {
     id: "ce",
@@ -154,65 +88,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 97011 88922",
       email: "ce.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "ce-1",
-        name: "BridgeCraft: Structural Truss Challenge",
-        category: "Design & Build",
-        tagline: "Maximizing Strength-to-Weight Efficiency Under Load",
-        prizePool: "₹25,000",
-        schedule: "Day 1 | 01:00 PM - 05:00 PM",
-        venue: "Structural Mechanics Lab",
-        teamSize: "2 - 4 Members",
-        about: "Design and assemble an intricate truss bridge using specified lightweight materials, tested on hydraulic load frames to measure ultimate load-to-weight ratio.",
-        rules: [
-          "Standard construction materials provided on site.",
-          "Geometric constraints for span and clearance strictly enforced.",
-          "Highest load-to-weight ratio wins."
-        ],
-        coordinators: [
-          { name: "B. Kalyan", contact: "+91 93478 51230" },
-          { name: "K. Tejaswini", contact: "+91 70134 98711" }
-        ],
-        highlightBadge: "High Participation"
-      },
-      {
-        id: "ce-2",
-        name: "Seismic Design Challenge",
-        category: "Flagship",
-        tagline: "Multi-Storey Structural Resistance Simulation",
-        prizePool: "₹25,000",
-        schedule: "Day 2 | 10:30 AM - 01:30 PM",
-        venue: "Structural Dynamics Center",
-        teamSize: "2 - 3 Members",
-        about: "Construct multi-storey models evaluated on shake tables simulating seismic harmonic waves to test base shear and dynamic stability.",
-        rules: [
-          "Standard dimensional parameters provided before kickoff.",
-          "Evaluated on survival time and vibration damping performance."
-        ],
-        coordinators: [
-          { name: "D. Sravan", contact: "+91 80081 22904" }
-        ]
-      },
-      {
-        id: "ce-3",
-        name: "Urban Infrastructure CAD Expo",
-        category: "Technical",
-        tagline: "BIM & CAD Planning for Future Smart Cities",
-        prizePool: "₹15,000",
-        schedule: "Day 2 | 02:00 PM - 04:30 PM",
-        venue: "Civil CAD Computing Suite",
-        teamSize: "1 - 2 Members",
-        about: "Design sustainable urban layouts, transportation intersections, and stormwater drainage systems using modern CAD software.",
-        rules: [
-          "CAD software: AutoCAD or Civil 3D.",
-          "Deliverables include layout plans and elevation profiles."
-        ],
-        coordinators: [
-          { name: "Y. Anusha", contact: "+91 91772 33481" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["ce"].events
   },
   {
     id: "cse",
@@ -233,65 +109,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 94901 33455",
       email: "cse.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "cse-1",
-        name: "Code Genesis: 24-Hour Hackathon",
-        category: "Hackathon",
-        tagline: "National Level Overnight Software Development Marathon",
-        prizePool: "₹50,000",
-        schedule: "Day 1 10:00 AM - Day 2 10:00 AM",
-        venue: "Main Computing Complex",
-        teamSize: "3 - 4 Members",
-        about: "24-hour sprint to build innovative, functional solutions across Web3, Cloud Infrastructure, Developer Tooling, and Smart Applications.",
-        rules: [
-          "Work must begin after problem statements are announced.",
-          "Repositories will be monitored for commit progress.",
-          "Judged by senior software professionals on design, implementation, and feasibility."
-        ],
-        coordinators: [
-          { name: "R. Sai Teja", contact: "+91 91212 34567" },
-          { name: "N. Priyanka", contact: "+91 88865 43210" }
-        ],
-        highlightBadge: "₹50,000 Prize"
-      },
-      {
-        id: "cse-2",
-        name: "Bug Hunt & Reverse Engineering",
-        category: "Technical",
-        tagline: "Identify Glitches, Trace Vulnerabilities & Optimize Execution",
-        prizePool: "₹25,000",
-        schedule: "Day 2 | 11:30 AM - 02:00 PM",
-        venue: "Lab 2, Turing Block",
-        teamSize: "1 - 2 Members",
-        about: "Analyze codebases and binaries to discover logic errors, security vulnerabilities, and memory leaks within strict time limits.",
-        rules: [
-          "Standard disassemblers and debugging tools permitted.",
-          "Points awarded based on speed and patch quality."
-        ],
-        coordinators: [
-          { name: "V. Karthik", contact: "+91 97003 44122" }
-        ]
-      },
-      {
-        id: "cse-3",
-        name: "Algo-Mania Challenge",
-        category: "Technical",
-        tagline: "ICPC-Style Competitive Programming Contest",
-        prizePool: "₹30,000",
-        schedule: "Day 1 | 02:00 PM - 05:00 PM",
-        venue: "Central Computing Lab",
-        teamSize: "1 - 2 Members",
-        about: "Speed programming battle covering data structures, graph theory, mathematical logic, and dynamic programming.",
-        rules: [
-          "Time penalty applied for incorrect submissions.",
-          "Accepted languages: C++, Java, Python."
-        ],
-        coordinators: [
-          { name: "P. Vignesh", contact: "+91 90520 89123" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["cse"].events
   },
   {
     id: "ece",
@@ -312,65 +130,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 96180 77123",
       email: "ece.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "ece-1",
-        name: "RoboWars: Combat Arena",
-        category: "Robotics / Combat",
-        tagline: "Heavyweight RC Combat Robotics in the Enclosed Arena",
-        prizePool: "₹45,000",
-        schedule: "Day 2 | 02:00 PM - 06:00 PM",
-        venue: "Central Open Arena",
-        teamSize: "2 - 5 Members",
-        about: "Custom-built RC combat robots clash in a secured arena equipped with pneumatic weapons, spinning cutters, and wedges.",
-        rules: [
-          "15kg and 30kg weight categories.",
-          "Failsafe switches mandatory on all machines.",
-          "Knockout tournament rules apply."
-        ],
-        coordinators: [
-          { name: "L. Dinesh", contact: "+91 99591 66723" },
-          { name: "A. Meghana", contact: "+91 87900 44192" }
-        ],
-        highlightBadge: "Arena Combat"
-      },
-      {
-        id: "ece-2",
-        name: "ElectroBlitz: Circuit Design Quest",
-        category: "Technical",
-        tagline: "Hardware Circuit Synthesis, Debugging & Testing",
-        prizePool: "₹25,000",
-        schedule: "Day 1 | 11:00 AM - 02:00 PM",
-        venue: "VLSI & Embedded Lab",
-        teamSize: "2 Members",
-        about: "Decode complex circuit schematics, build functional breadboard prototypes, and troubleshoot signal distortions under time limits.",
-        rules: [
-          "Components and measuring instruments provided on-site.",
-          "Evaluated on circuit functionality, neatness, and completion time."
-        ],
-        coordinators: [
-          { name: "M. Naveen", contact: "+91 91771 88204" }
-        ]
-      },
-      {
-        id: "ece-3",
-        name: "Silicon Die: Sub-Micron VLSI Challenge",
-        category: "Technical",
-        tagline: "Digital Design & RTL Synthesis in Verilog",
-        prizePool: "₹25,000",
-        schedule: "Day 2 | 10:00 AM - 01:00 PM",
-        venue: "EDA Workstation Lab",
-        teamSize: "1 - 2 Members",
-        about: "Implement digital IP cores, optimize area and timing constraints, and simulate logic blocks using industry-standard EDA tools.",
-        rules: [
-          "EDA synthesis suite provided on lab systems.",
-          "Scored on timing closure, power consumption, and gate count."
-        ],
-        coordinators: [
-          { name: "B. Srikanth", contact: "+91 81211 44550" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["ece"].events
   },
   {
     id: "eee",
@@ -391,64 +151,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 98492 55677",
       email: "eee.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "eee-1",
-        name: "SparkInnovate: Green Energy Prototype Expo",
-        category: "Flagship",
-        tagline: "Hardware Working Models for Clean Energy & Smart Grids",
-        prizePool: "₹25,000",
-        schedule: "Day 1 | 02:00 PM - 05:30 PM",
-        venue: "Electrical Machines Pavilion",
-        teamSize: "2 - 4 Members",
-        about: "Display functioning hardware models in EV charging, solar MPPT tracking, battery management, and grid energy stabilization.",
-        rules: [
-          "Working demonstration is mandatory.",
-          "Adherence to electrical safety guidelines required.",
-          "Judged on innovation, efficiency, and commercial feasibility."
-        ],
-        coordinators: [
-          { name: "K. Bhanu Prakash", contact: "+91 95531 22441" },
-          { name: "T. Swetha", contact: "+91 83091 55672" }
-        ],
-        highlightBadge: "Hardware Demo"
-      },
-      {
-        id: "eee-2",
-        name: "VoltSurge: Microgrid Simulation Challenge",
-        category: "Technical",
-        tagline: "MATLAB/Simulink Power Grid Transient Analysis",
-        prizePool: "₹20,000",
-        schedule: "Day 2 | 10:30 AM - 01:00 PM",
-        venue: "Power Systems Simulation Bay",
-        teamSize: "1 - 2 Members",
-        about: "Model power flow, tune control loops, and stabilize frequency during grid fault scenarios using simulation software.",
-        rules: [
-          "Base system model provided at start.",
-          "Tasks evaluated on voltage recovery and harmonic compliance."
-        ],
-        coordinators: [
-          { name: "G. Mahesh", contact: "+91 79934 11200" }
-        ]
-      },
-      {
-        id: "eee-3",
-        name: "Circuit Master Duel",
-        category: "Technical",
-        tagline: "Rapid Breadboard Synthesis of Analog & Power Circuits",
-        prizePool: "₹15,000",
-        schedule: "Day 2 | 02:00 PM - 04:30 PM",
-        venue: "Measurements & Instrumentation Lab",
-        teamSize: "2 Members",
-        about: "Wire, calibrate, and verify analog filters and switching power circuits against target specifications.",
-        rules: [
-          "Speed and circuit accuracy both factored into scoring."
-        ],
-        coordinators: [
-          { name: "J. Hemanth", contact: "+91 94411 99823" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["eee"].events
   },
   {
     id: "eie",
@@ -469,64 +172,7 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 95022 11844",
       email: "eie.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "eie-1",
-        name: "SensorVerse: Industrial IoT & Automation Expo",
-        category: "Flagship",
-        tagline: "PLC, SCADA & Wireless Telemetry Process Control",
-        prizePool: "₹25,000",
-        schedule: "Day 1 | 01:30 PM - 05:00 PM",
-        venue: "Instrumentation & Process Control Lab",
-        teamSize: "2 - 4 Members",
-        about: "Calibrate industrial transducers, design automated sorting lines with PLC ladder logic, and stream sensor telemetry over MQTT to cloud dashboards.",
-        rules: [
-          "Standard PLC workbenches and sensor kits provided on-site.",
-          "Evaluation based on tuning precision, safety interlocks, and telemetry latency."
-        ],
-        coordinators: [
-          { name: "P. Rajesh", contact: "+91 94911 33201" },
-          { name: "M. Bhavya", contact: "+91 81210 77654" }
-        ],
-        highlightBadge: "Automation Arena"
-      },
-      {
-        id: "eie-2",
-        name: "BioSensing & Biomedical Instrumentation Challenge",
-        category: "Technical",
-        tagline: "Biopotential Amplification & Physiological Signal Acquisition",
-        prizePool: "₹20,000",
-        schedule: "Day 2 | 10:30 AM - 01:30 PM",
-        venue: "Biomedical Instrumentation Center",
-        teamSize: "1 - 3 Members",
-        about: "Design low-noise instrumentation amplifiers, analog notch filters, and digital signal processing pipelines for ECG and EMG physiological signals.",
-        rules: [
-          "Instrumentation components and digital storage oscilloscopes provided.",
-          "Judged on noise rejection ratio (CMRR), signal stability, and filter response."
-        ],
-        coordinators: [
-          { name: "S. Divya", contact: "+91 98481 99023" }
-        ]
-      },
-      {
-        id: "eie-3",
-        name: "Transducer Quest: Sensor Calibration Duel",
-        category: "Technical",
-        tagline: "Rapid Sensor Interfacing & Signal Conditioning",
-        prizePool: "₹20,000",
-        schedule: "Day 2 | 02:00 PM - 04:30 PM",
-        venue: "Measurements & Transducers Lab",
-        teamSize: "2 Members",
-        about: "Diagnose, linearize, and interface temperature, pressure, strain, and optical sensors with microcontrollers under time constraints.",
-        rules: [
-          "Components and calibration standards provided at start.",
-          "Scored on linearity, precision, and completion speed."
-        ],
-        coordinators: [
-          { name: "V. Harish", contact: "+91 99660 44189" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["eie"].events
   },
   {
     id: "me",
@@ -547,63 +193,6 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = ([
       phone: "+91 97033 44566",
       email: "me.supragna2k27@vrsiddhartha.ac.in",
     },
-    events: [
-      {
-        id: "me-1",
-        name: "CAD Design Clash: 3D Modeling Sprint",
-        category: "Technical",
-        tagline: "Parametric 3D Modeling & FEA Stress Analysis",
-        prizePool: "₹25,000",
-        schedule: "Day 1 | 01:30 PM - 05:00 PM",
-        venue: "CAD/CAM Workstation Lab",
-        teamSize: "1 - 2 Members",
-        about: "Convert 2D design specifications into fully constrained 3D parametric models and perform finite element stress analysis under load.",
-        rules: [
-          "Software: SolidWorks or Fusion 360.",
-          "Evaluated on geometric accuracy, feature hierarchy, and modeling speed."
-        ],
-        coordinators: [
-          { name: "T. Akhil", contact: "+91 94944 88123" },
-          { name: "P. Bhavani", contact: "+91 80084 77610" }
-        ],
-        highlightBadge: "CAD Challenge"
-      },
-      {
-        id: "me-2",
-        name: "AeroX: Wind Tunnel & Glider Derby",
-        category: "Flagship",
-        tagline: "Aerodynamic Airfoil Design & Subsonic Testing",
-        prizePool: "₹30,000",
-        schedule: "Day 2 | 11:00 AM - 03:00 PM",
-        venue: "Fluids Lab & Main Campus Oval",
-        teamSize: "2 - 4 Members",
-        about: "Fabricate lightweight aerodynamic gliders tested in our subsonic wind tunnel and launched for maximum flight endurance.",
-        rules: [
-          "Span and weight restrictions apply.",
-          "Scored on flight distance, stability, and aerodynamic design."
-        ],
-        coordinators: [
-          { name: "V. Praneeth", contact: "+91 91219 00412" }
-        ]
-      },
-      {
-        id: "me-3",
-        name: "Junkyard Wars: Mechanism Fabrication",
-        category: "Design & Build",
-        tagline: "Rapid Prototyping from Reclaimed Workshop Materials",
-        prizePool: "₹20,000",
-        schedule: "Day 2 | 02:30 PM - 05:30 PM",
-        venue: "Central Mechanical Foundry Yard",
-        teamSize: "3 - 5 Members",
-        about: "Fabricate mechanical launcher mechanisms within 180 minutes using provided scrap components and standard workshop tools.",
-        rules: [
-          "Workshop tools and personal safety equipment provided.",
-          "Target projectile accuracy determines final ranking."
-        ],
-        coordinators: [
-          { name: "M. Durga Prasad", contact: "+91 96420 33901" }
-        ]
-      }
-    ]
+    events: OFFICIAL_DEPARTMENTS["me"].events
   }
 ] satisfies EngineeringDepartment[]).map(applyOfficialDepartment);

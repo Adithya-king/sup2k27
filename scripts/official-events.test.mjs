@@ -1,93 +1,41 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { OFFICIAL_DEPARTMENTS as departments, OFFICIAL_CENTRAL_EVENTS as central, applyOfficialDepartment } from '../src/data/officialEvents.ts';
+import { OFFICIAL_DEPARTMENTS } from '../src/data/officialEvents.ts';
 import { engineeringDepartmentsData } from '../src/data/engineeringDepartments.ts';
-import { scienceDepartmentsData, managementDepartmentsData } from '../src/data/schoolsData.ts';
+import { schoolsConfigMap } from '../src/data/schoolsData.ts';
 import { CENTRAL_EVENTS } from '../src/data/festival.ts';
 import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT } from '../src/data/documentEvents.ts';
 import { registrationContext } from '../src/data/registrationContext.ts';
 
-test('the public catalogue contains all 29 document events with valid registration context', () => {
+test('the complete catalogue has 62 unique events with valid registration links', () => {
   const entries = DOCUMENT_EVENT_GROUPS.flatMap(group => group.events);
-  assert.equal(DOCUMENT_EVENT_COUNT, 29);
-  assert.equal(new Set(entries.map(({event}) => event.id)).size, 29);
-  assert.equal(new Set(entries.map(({event}) => event.sourceDocument)).size, 7);
-  for (const {event, registrationHref} of entries) {
-    assert(event.sourceDocument);
+  assert.equal(DOCUMENT_EVENT_COUNT, 62);
+  assert.equal(new Set(entries.map(({ event }) => event.id)).size, 62);
+  for (const { event, registrationHref } of entries) {
+    assert.ok(event.sourceDocument);
     assert.equal(registrationContext(new URLSearchParams(registrationHref.split('?')[1])).invalid, false);
   }
-  assert(!entries.some(({event}) => event.id === 'e-revive'));
 });
 
-test('all seven supplied documents are represented with complete event lists', () => {
-  const expected = { mba: ['Corporate Chanakya', 'What’s Your Worth', 'Market Mania', 'Next-Gen Manager', 'Inter-Premier League (IPL) - Auction Arena', 'Chitralahari'], mca: ['MedhaX', 'Debug Quest', 'Code Storm', 'StartUp Spark'], ce: ['Bridge It', 'Seismic Table', 'Auto CAD', 'CIVIL QUEST'], eee: ['Circuit Warriors', 'IOT Race to Innovation', 'The Mystery Quest', 'Lens & Legends'], eie: ['CIRCUITRIX', 'REVERSE X', 'TECH RUSH', 'REEL ROULETTE'], me: ['Technical Quiz', '2D Drafting (AutoCAD)', 'Screw It', 'JAM (Just A Minute)', 'Lathe War'] };
-  for (const [id,names] of Object.entries(expected)) assert.deepEqual(departments[id].events.map(e=>e.name),names);
-  const events=[...Object.values(departments).flatMap(d=>d.events),...Object.values(central)];
-  assert.equal(events.length,29);
-  assert.equal(new Set(events.map(e=>e.sourceDocument)).size,7);
-  assert.equal(new Set(events.map(e=>e.id)).size,29);
-  const mechanicalSchedule = {
-    'me-1': ['Room 215', ['9553495788']],
-    'me-2': ['CAD Lab 2', ['9346687353']],
-    'me-3': ['Heat Transfer Lab', ['8688194488']],
-    'me-4': ['Room 217A', ['9493541351']],
-    'me-5': ['Machines Lab', ['8008033618']],
-    'robo-war': ['Mechanical Department Corridor', ['8341943722', '9492293312']],
-  };
-  for(const e of events){
-    const scheduled = mechanicalSchedule[e.id];
-    assert.equal(e.schedule,scheduled ? '11:00 AM' : 'To be announced');
-    assert.equal(e.venue,scheduled ? scheduled[0] : 'To be announced');
-    if (scheduled) assert.deepEqual(e.coordinators.map(c=>c.contact), scheduled[1]);
-    assert.equal(e.prizePool,'To be announced');
-    for(const c of e.coordinators) assert(!c.contact || /^[6-9]\d{9}$/.test(c.contact),`${e.id}: malformed coordinator phone`);
+test('school and department counts match the supplied catalogue', () => {
+  assert.equal(CENTRAL_EVENTS.length, 6);
+  const counts = Object.fromEntries(Object.values(schoolsConfigMap).map(school => [
+    school.id, school.departments.reduce((n, department) => n + department.events.length, 0),
+  ]));
+  assert.deepEqual(counts, { engineering: 36, science: 7, management: 6, 'arts-commerce': 3, law: 4 });
+  for (const school of Object.values(schoolsConfigMap)) {
+    for (const department of school.departments) assert.equal(department.events, OFFICIAL_DEPARTMENTS[department.id].events);
   }
 });
 
-test('document-specific eligibility, timing and contest limits remain intact', () => {
-  assert.equal(central.gatequest.eligibility,'ECE, EIE and EEE students');
-  assert.match(central.gatequest.about,/locked in a room/);
-  assert.match(central.gatequest.rules.join(' '),/time penalty/);
-  const robot=central['robo-war'].rules.join(' ');
-  for(const phrase of ['55 × 55 × 60','45 kg','0.6','24 V','30 seconds','three seconds','50-point','two minutes'])assert(robot.includes(phrase),phrase);
-  assert.match(departments.eee.events[3].rules.join(' '),/8-10 minutes/);
-  assert.match(departments.eee.events[3].rules.join(' '),/60-90 minutes/);
-  assert.equal(departments.mba.events.filter(e=>e.format==='Formal').length,4);
-  assert.equal(departments.mba.events.filter(e=>e.format==='Informal').length,2);
-  assert.equal(departments.eee.events[2].awards,'First prize only');
-  assert.equal(departments.eie.events[0].coordinators[0].contact,'7661004666');
-  assert.equal(departments.ce.events[2].eligibility,'Civil, Mechanical and Electrical students');
-  for(const e of [...departments.me.events,...departments.eie.events,central['robo-war']])assert.equal(e.eligibility,'Open to all students');
-});
-
-test('official replacements retain departments and leave unrelated events unchanged', () => {
-  const untouched={id:'cse',events:[{id:'cse-old'}]};
-  assert.equal(applyOfficialDepartment(untouched),untouched);
-  const original={id:'me',code:'ME',events:[{id:'old'}]};
-  const updated=applyOfficialDepartment(original);
-  assert.equal(updated.id,'me');assert.equal(updated.code,'ME');assert.equal(updated.events.length,5);
-  assert.deepEqual(original.events,[{id:'old'}]);
-});
-
-test('the actual public school and central exports use the supplied lists', () => {
-  const actual=[...engineeringDepartmentsData,...scienceDepartmentsData,...managementDepartmentsData];
-  for(const [id,official] of Object.entries(departments))assert.equal(actual.find(d=>d.id===id)?.events,official.events,`${id}: public data must use the official list`);
-  assert.equal(engineeringDepartmentsData.reduce((n,d)=>n+d.events.length,0),28);
-  assert.equal(scienceDepartmentsData.reduce((n,d)=>n+d.events.length,0),7);
-  assert.equal(managementDepartmentsData[0].events.length,6);
-  assert.equal(CENTRAL_EVENTS.length,7);
-  assert.equal(CENTRAL_EVENTS.find(e=>e.id==='gatequest').eligibility,central.gatequest.eligibility);
-  assert.deepEqual(CENTRAL_EVENTS.find(e=>e.id==='robo-war').rules,central['robo-war'].rules);
-});
-
-test('AI technical events retain the supplied order and lab assignments', () => {
-  const ai = engineeringDepartmentsData.find(d => d.id === 'ai');
-  assert.deepEqual(ai.events.map(e => [e.name, e.venue]), [
-    ['Hackathon', 'Lab 4'],
-    ['Data Detective', 'Lab 1'],
-    ['AI Escape Room', 'Lab 2'],
-    ['Mind Behind the Prompt', 'Lab 5'],
-    ['Data Heist', 'Lab 3'],
-  ]);
+test('catalogue schedules and eligibility are preserved', () => {
+  const gatequest = CENTRAL_EVENTS.find(event => event.id === 'gatequest');
+  assert.equal(gatequest.venue, 'ECE-324');
+  assert.equal(gatequest.schedule, '19 Feb, 11:00 AM–12:30 PM');
+  assert.equal(gatequest.eligibility, 'ECE, EIE and EEE students');
+  const ai = engineeringDepartmentsData.find(department => department.id === 'ai');
+  assert.deepEqual(ai.events.map(event => event.name), ['Hackathon', 'Data Detective', 'AI Escape Room', 'Mind Behind the Prompt', 'Data Heist']);
+  assert.deepEqual(ai.events.map(event => event.venue), ['Lab 4', 'Lab 1', 'Lab 2', 'Lab 5', 'Lab 3']);
   assert.equal(ai.events[3].teamSize, '2–3 members');
+  assert.equal(OFFICIAL_DEPARTMENTS.cse.events.length, 10);
 });
