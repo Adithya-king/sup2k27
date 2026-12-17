@@ -84,7 +84,7 @@ export default function Home() {
             </h1>
             <div className="h-date">
               <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>
-              <span className="tag">A Central Level Event</span>
+              <span className="tag">A National Level Techno Cultural Fest</span>
             </div>
             <Countdown to={FEST.startsAt} />
             <div className="h-actions">
