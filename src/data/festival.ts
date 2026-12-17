@@ -1,5 +1,4 @@
 // Single source for the official poster facts (WhatsApp poster, 2026-11-27).
-import type { CompetitionEvent } from './engineeringDepartments';
 import type { SchoolId } from './schoolsData';
 import { OFFICIAL_CENTRAL_EVENTS } from './officialEvents.ts';
 
@@ -50,28 +49,11 @@ export const COMMITTEE = {
   ],
 };
 
-// Poster event list, enriched below with the supplied organiser rules where available.
-const TBA = 'To be announced';
-const central = (
-  id: string,
-  name: string,
-  kanji: string,
-  category: CompetitionEvent['category'],
-  tagline: string,
-  about: string,
-): CompetitionEvent & { kanji: string } => ({
-  id, name, kanji, category, tagline, about,
-  prizePool: TBA, schedule: TBA, venue: TBA, teamSize: TBA,
-  rules: ['Full rules will be published before registration closes.'],
-  coordinators: [],
-});
+const centralKanji: Record<string, string> = {
+  'robo-war': '戦', gatequest: '門', 'ai-video-innovation': '映',
+  'e-poster': '絵', 'e-revive': '再', pitchcraft: '商',
+};
 
-export const CENTRAL_EVENTS = [
-  central('robo-war', 'Robo War', '戦', 'Robotics / Combat', 'Build it, then break it', 'Combat robots fight inside the arena until one is left moving.'),
-  central('e-revive', 'E-Revive', '再', 'Design & Build', 'Old electronics, new life', 'Teams turn e-waste into working, useful devices.'),
-  central('gatequest', 'GateQuest', '門', 'Technical', 'Think Fast - Solve Smart - Unlock the Future', 'Solve logic and circuit puzzles as a team to unlock an escape room.'),
-  central('pitchcraft', 'PitchCraft', '商', 'Management', 'Pitch the panel', 'Founders pitch a startup idea to a panel and defend the numbers.'),
-  central('ai-video-innovation', 'AI Video Innovation', '映', 'Technical', 'Film made with AI', 'Short films and explainers made with generative video tools.'),
-  central('e-poster', 'E-Poster', '絵', 'Technical', 'Research on one screen', 'Present a project or paper as a digital poster to judges.'),
-  central('ai-odyssey', 'AI Odyssey', '智', 'Hackathon', 'The AI build sprint', 'Build and demo a working AI application against the clock.'),
-].map(event => ({ ...event, ...OFFICIAL_CENTRAL_EVENTS[event.id] }));
+export const CENTRAL_EVENTS = Object.values(OFFICIAL_CENTRAL_EVENTS).map(event => ({
+  ...event, kanji: centralKanji[event.id] || '祭',
+}));
