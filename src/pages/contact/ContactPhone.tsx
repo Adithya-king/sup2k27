@@ -1,3 +1,11 @@
+import { phoneHref } from '../../data/phone';
+
 export default function ContactPhone({ phone, name }: { phone: string; name: string }) {
-  return <a className="ct-phone" href={`tel:+91${phone}`} aria-label={`Call ${name} at +91 ${phone}`}>+91 {phone.slice(0, 5)} {phone.slice(5)}</a>;
+  const href = phoneHref(phone);
+  const digits = phone.replace(/\D/g, '');
+  const local = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+  const display = local.length === 10 ? `+91 ${local.slice(0, 5)} ${local.slice(5)}` : phone;
+  return href
+    ? <a className="ct-phone" href={href} aria-label={`Call ${name} at ${display}`}>{display}</a>
+    : <span>{display}</span>;
 }

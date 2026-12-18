@@ -4,7 +4,7 @@ export const STUDENT_CONTACTS = [
   { name: 'Dinesh P', phone: '8143016000' },
   { name: 'Ipsitha P', phone: '9676583697' },
   { name: 'Karthikeya K', phone: '7671960701' },
-  { name: 'Karthikeyan A.', phone: '8331921553' },
+  { name: 'Karthikeyan A', phone: '8331921553' },
   { name: 'Likhithsai V', phone: '9246193355' },
   { name: 'Nikhil T', phone: '8977114648' },
   { name: 'Teja I', phone: '9246309791' },
@@ -23,6 +23,6 @@ export const FINANCIAL_COORDINATOR = {
   role: 'Associate Professor, AI',
 };
 
-const QUERY_NAMES = ['Dinesh P', 'Karthikeyan A.', 'Nikhil T', 'Teja I'];
-export const QUERY_CONTACTS = STUDENT_CONTACTS.filter(c => QUERY_NAMES.includes(c.name));
+const QUERY_NAMES = ['Teja I', 'Karthikeyan A', 'Nikhil T', 'Dinesh P'];
+export const QUERY_CONTACTS = QUERY_NAMES.flatMap(name => STUDENT_CONTACTS.filter(c => c.name === name));
 export const SUPPORT_STUDENT_CONTACTS = STUDENT_CONTACTS.filter(c => !QUERY_NAMES.includes(c.name));
