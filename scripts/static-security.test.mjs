@@ -13,7 +13,7 @@ test('CSP blocks executable inline code and inline stylesheet blocks, limiting t
   assert.deepEqual(policy['style-src-elem'],["'self'"]);
   assert.deepEqual(policy['style-src-attr'],["'unsafe-inline'"]);
   assert.deepEqual(policy['script-src-attr'],["'none'"]);
-  assert.deepEqual(policy['connect-src'],["'self'", 'blob:'], 'Embedded GLB images need blob reads, without external network destinations');
+  assert.deepEqual(policy['connect-src'],["'self'", 'blob:', 'https://firestore.googleapis.com'], 'Only Firestore and local resources are permitted');
   assert(!policy['script-src'].includes("'unsafe-inline'"));
   assert(!policy['script-src'].includes("'unsafe-eval'"));
   assert(policy['script-src'].includes("'wasm-unsafe-eval'"), 'Only the local mesh decoder needs WebAssembly compilation');

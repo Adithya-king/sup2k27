@@ -1,4 +1,5 @@
 import { resetScrollPosition } from './utils/scrollController';
+import { recordVisit } from './data/viewCounter';
 import PageMetadata from './site/PageMetadata';
 import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
@@ -85,6 +86,7 @@ const pageList = [
 ];
 
 export default function App() {
+  useEffect(() => { void recordVisit(); }, []);
   const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
   useCanonicalUrl("https://supragna2k27.in");
   useEffect(() => {

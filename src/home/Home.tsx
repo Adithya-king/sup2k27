@@ -7,6 +7,7 @@ import DragonTrail from '../dragon/LazyDragonTrail';
 import SiteNav from '../site/SiteNav';
 import { useGo, siteHref } from '../site/nav';
 import SiteFooter from '../site/SiteFooter';
+import ViewCounter from './ViewCounter';
 import { Countdown } from '../site/Ornaments';
 import { CentralEventsGrid, Committee, SchoolsPath } from '../site/Sections';
 import { SakuraCanvas } from '../components/SakuraCanvas';
@@ -114,6 +115,7 @@ export default function Home() {
               <a className="btn" href={siteHref('/register')} onClick={go('/register')}>Register now <span className="arrow" aria-hidden="true">→</span></a>
               <a className="btn ghost" href={siteHref('/events')} onClick={go('/events')}>See all events</a>
             </div>
+            <ViewCounter />
           </div>
           <span className="h-scroll fineprint" aria-hidden="true">Scroll · follow the dragon</span>
         </section>
