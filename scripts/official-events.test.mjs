@@ -4,7 +4,7 @@ import { OFFICIAL_DEPARTMENTS } from '../src/data/officialEvents.ts';
 import { engineeringDepartmentsData } from '../src/data/engineeringDepartments.ts';
 import { schoolsConfigMap } from '../src/data/schoolsData.ts';
 import { CENTRAL_EVENTS } from '../src/data/festival.ts';
-import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT } from '../src/data/documentEvents.ts';
+import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT, filterEventGroups } from '../src/data/documentEvents.ts';
 import { registrationContext } from '../src/data/registrationContext.ts';
 
 test('the complete catalogue has 62 unique events with valid registration links', () => {
@@ -38,4 +38,14 @@ test('catalogue schedules and eligibility are preserved', () => {
   assert.deepEqual(ai.events.map(event => event.venue), ['Lab 4', 'Lab 1', 'Lab 2', 'Lab 5', 'Lab 3']);
   assert.equal(ai.events[3].teamSize, '2–3 members');
   assert.equal(OFFICIAL_DEPARTMENTS.cse.events.length, 10);
+});
+
+test('event search finds department competitions, including Data Detective and Corporate Chanakya', () => {
+  const find = query => filterEventGroups(DOCUMENT_EVENT_GROUPS, query).flatMap(group => group.entries);
+  assert.deepEqual(find('  DATA   DETECTIVE ').map(entry => entry.event.id), ['ai-2']);
+  assert.equal(find('data detective')[0].registrationHref, '/register?school=engineering&dept=ai&event=ai-2');
+  assert.equal(find('corporate chanakya')[0].event.id, 'mba-1');
+  assert.equal(find('Artificial Intelligence').filter(entry => entry.registrationHref.includes('dept=ai&')).length, 5);
+  assert.equal(find('   ').length, DOCUMENT_EVENT_COUNT);
+  assert.equal(find('nonexistent-event-1234').length, 0);
 });
