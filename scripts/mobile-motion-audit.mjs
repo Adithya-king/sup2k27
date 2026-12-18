@@ -60,6 +60,7 @@ for (const [name, engine, device] of [
       if (name === "chromium" && y === 1800)
         await p.screenshot({ path: "tmp/mobile-motion-final/scroll-1800.png" });
     }
+    await p.getByRole("button", { name: "Open navigation menu" }).click();
     await p.getByRole("link", { name: "Contact", exact: true }).click();
     await p.waitForFunction(
       () =>

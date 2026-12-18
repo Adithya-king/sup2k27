@@ -7,6 +7,7 @@
 .sn-crest { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
 .sn-word { font-family: var(--f-head); font-weight: 700; font-size: 20px; letter-spacing: 0.14em; }
 .sn-year { font-family: var(--f-head); font-weight: 500; font-size: 14px; letter-spacing: 0.2em; color: var(--gold-hi); }
+.sn-menu-toggle { display: none; }
 .sn-direct { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-left: auto; }
 .sn-direct a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; font-family: var(--f-head); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--cream); border-bottom: 1px solid transparent; }
 .sn-direct .kanji { font-size: 13px; color: var(--vermilion); }
@@ -17,6 +18,27 @@
   .sn-crest { min-height: 40px; justify-self: start; }
   .sn-direct { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; margin: 0; }
   .sn-direct a { min-width: 0; font-size: 13px; text-align: center; line-height: 1.2; }
+}
+/* A compact disclosure menu for phones; desktop and tablet navigation stay as before. */
+@media (max-width: 760px) {
+  :root { --nav-h: 64px; }
+  .sn-in { display: flex; justify-content: space-between; gap: 8px; }
+  .sn-crest { min-height: 44px; min-width: 0; flex-shrink: 1; gap: 6px; }
+  .sn-menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    min-height: 44px; min-width: 68px; padding: 0 10px; cursor: pointer;
+    font-family: var(--f-head); font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+    background: var(--lacquer); color: var(--gold-hi); border: 1px solid var(--line); border-radius: 2px;
+  }
+  .sn-direct {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px;
+    padding: 12px var(--gutter) 16px; background: var(--ink); border-bottom: 1px solid var(--line);
+    max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sn-menu-toggle[aria-expanded="true"] + .sn-direct { display: grid; }
+  .sn-direct a { justify-content: flex-start; min-height: 44px; padding-inline: 8px; text-align: left; }
 }
 @media (max-width: 480px) {
   .sn-direct { column-gap: 6px; }

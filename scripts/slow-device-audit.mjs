@@ -64,6 +64,7 @@ await writeFile(
   ),
 );
 console.log({ introReady, clickToModelReadyMs: ready - click });
+await page.getByRole("button", { name: "Open navigation menu" }).tap();
 await page.getByRole("link", { name: "Contact", exact: true }).tap();
 console.log(
   "Tapped Contact",
@@ -95,6 +96,7 @@ try {
   await browser.close();
   throw error;
 }
+await page.getByRole("button", { name: "Open navigation menu" }).tap();
 await page.getByRole("link", { name: "About", exact: true }).tap();
 await page
   .locator("main h1")
@@ -105,6 +107,7 @@ await page
   .first()
   .waitFor({ timeout: 30000 });
 assert.equal(requests.length, 1);
+await page.getByRole("button", { name: "Open navigation menu" }).tap();
 await page.getByRole("link", { name: "Home", exact: true }).tap();
 await page.waitForURL("http://127.0.0.1:5184/");
 await page.locator(".tx").waitFor({ state: "detached", timeout: 45000 });
