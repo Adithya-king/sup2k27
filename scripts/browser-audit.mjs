@@ -121,6 +121,29 @@ for (const [name, engine] of Object.entries({
           })),
         );
       }
+      if (route === "/") {
+        for (const width of [320, 360, 390, 430, 760]) {
+          await page.setViewportSize({ width, height: 900 });
+          const clipped = await page.evaluate(() => {
+            const wrap = document.querySelector(".h-hero-in").getBoundingClientRect();
+            return [...document.querySelectorAll(".h-hero-in > *, .h-crest img, .h-actions .btn, .cd-label")]
+              .filter(el => {
+                const rect = el.getBoundingClientRect();
+                return rect.left < wrap.left - 1 || rect.right > wrap.right + 1;
+              }).map(el => el.className);
+          });
+          assert.deepEqual(clipped, [], `Clipped hero at ${width}px`);
+          const toggle = page.locator(".sn-menu-toggle");
+          await toggle.click();
+          assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+          assert.equal(await page.getByRole("navigation", { name: "Primary" }).getByRole("link").count(), 9);
+          await toggle.press("Escape");
+          assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+        }
+        await page.setViewportSize({ width: 1440, height: 900 });
+        assert(!(await page.locator(".sn-menu-toggle").isVisible()));
+        assert(await page.getByRole("navigation", { name: "Primary" }).isVisible());
+      }
       report.cases.push({ route, sizes });
       console.log(
         JSON.stringify({ browser: name, route, checkedWidths: sizes.length }),
@@ -190,6 +213,7 @@ for (const [name, engine] of Object.entries({
         "300/500, form errors, context, edit reference and PNG download passed",
     });
     await page.goto(base + "/contact");
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
     await page.getByRole("link", { name: "Events", exact: true }).click();
     await page.waitForURL(/\/events$/);
     await page.locator(".tx").waitFor({ state: "detached" });
@@ -281,6 +305,7 @@ for (const [name, engine] of Object.entries({
         await faultPage
           .locator("img.dragon-fallback")
           .waitFor({ timeout: 45000 });
+      await faultPage.getByRole("button", { name: "Open navigation menu" }).click();
       await faultPage
         .getByRole("link", { name: "Contact", exact: true })
         .click();
