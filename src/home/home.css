@@ -92,7 +92,8 @@
 .cm-split .cm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---------- sound toggle ---------- */
-.h-sound { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: rgba(13, 5, 6, 0.75); border: 1px solid var(--line); cursor: pointer; backdrop-filter: blur(6px); }
+.h-corner-controls { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.h-sound { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: rgba(13, 5, 6, 0.75); border: 1px solid var(--line); cursor: pointer; backdrop-filter: blur(6px); }
 .h-sound-bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
 .h-sound-bars i { width: 3px; height: 4px; background: var(--gold-hi); }
 .h-sound[aria-pressed="true"] .h-sound-bars i { animation: bars 900ms ease-in-out infinite alternate; }
@@ -142,6 +143,10 @@
   .cm-grid, .cm-grid.four, .fee-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .h-sound { width: 44px; padding: 0; justify-content: center; right: 12px; bottom: 12px; }
+  .h-corner-controls { right: 12px; bottom: 12px; }
+  .h-sound { width: 44px; padding: 0; justify-content: center; }
+  .h-view-counter { padding: 6px 9px; gap: 6px; }
+  .h-view-counter span { font-size: 10px; }
+  .h-view-counter strong { font-size: 18px; }
   .h-sound .fineprint { display: none; }
 }
