@@ -6,21 +6,19 @@ import './competitionGrid.css';
 import EventDetails from '../components/EventDetails';
 import { navContext } from '../navigationContext';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
-import { DOCUMENT_EVENT_GROUPS } from '../data/documentEvents';
+import { DOCUMENT_EVENT_GROUPS, filterEventGroups } from '../data/documentEvents';
 
-export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
+export function CentralEventsGrid({ compact = false, searchAll = false }: { compact?: boolean; searchAll?: boolean }) {
   const go = useGo();
   const { goToPage } = useContext(navContext);
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<{ event: (typeof DOCUMENT_EVENT_GROUPS)[number]['events'][number]['event']; registrationHref: string } | null>(null);
   const [query, setQuery] = useState('');
   const openEvent = (entry: NonNullable<typeof selected>) => { setSelected(entry); dialog.current?.showModal(); };
-  const displayedGroups = compact ? [{ id: 'central', name: 'Central events', kanji: '祭', events: POSTER_CENTRAL_EVENTS }] : DOCUMENT_EVENT_GROUPS;
-  const groups = displayedGroups.map(group => ({
-    group,
-    entries: group.events.filter(({ event }) => `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase().includes(query.trim().toLowerCase())),
-  })).filter(({ entries }) => entries.length);
-  const CardTitle = compact ? 'h3' : 'h4';
+  const grouped = !compact || (searchAll && Boolean(query.trim()));
+  const displayedGroups = grouped ? DOCUMENT_EVENT_GROUPS : [{ id: 'central', name: 'Central events', kanji: '祭', events: POSTER_CENTRAL_EVENTS }];
+  const groups = filterEventGroups(displayedGroups, query);
+  const CardTitle = grouped || searchAll ? 'h4' : 'h3';
   const card = (entry: NonNullable<typeof selected>, group: (typeof DOCUMENT_EVENT_GROUPS)[number], index: number) => {
     const { event: e, registrationHref: href } = entry;
     return <li key={e.id}>
@@ -30,7 +28,7 @@ export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
       }}>
         <span className="kanji ce-kanji" aria-hidden="true">{group.kanji}</span>
         <span className="ce-num">{String(index + 1).padStart(2, '0')}</span>
-        {compact && <span className="ce-category fineprint">{group.name}</span>}
+        {!grouped && <span className="ce-category fineprint">{group.name}</span>}
         <CardTitle className="h-md">{e.name}</CardTitle>
         <p>{e.about}</p>
         <span className="ce-go">Rules &amp; details <span aria-hidden="true">→</span></span>
@@ -39,15 +37,16 @@ export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
   };
   return (
     <>
-    <label className="ce-search sc-search"><span className="fineprint">Find an event</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={compact ? "Search central events" : "Search event names, schools or departments"} /></label>
-    {compact ? <ul className="ce-grid ce-grid-compact">
+    <label className="ce-search sc-search"><span className="fineprint">{compact && !searchAll ? 'Find a central event' : 'Find an event'}</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={compact && !searchAll ? "Search central events" : "Search event names, schools or departments"} /></label>
+    {searchAll && !grouped && <h3 className="h-md ce-group-title">Central events</h3>}
+    {!grouped ? <ul className="ce-grid ce-grid-compact">
       {groups.flatMap(({ group, entries }) => entries.map((entry, i) => card(entry, group, i)))}
     </ul> : groups.map(({ group, entries }) => <div className="ce-group" key={group.id}>
       <h3 className="h-md ce-group-title">{group.name} <span className="fineprint">· {entries.length} events</span></h3>
       <ul className="ce-grid">
       {entries.map((entry, i) => card(entry, group, i))}
       </ul></div>)}
-    {!groups.length && <p role="status">No events match “{query}”. Try another name or department.</p>}
+    {!groups.length && <p role="status">No events match “{query}”. {compact && !searchAll ? 'Try another central event name.' : 'Try another name or department.'}</p>}
     <dialog ref={dialog} className="sc-dialog" aria-label={selected ? `${selected.event.name} rules and details` : 'Event rules and details'} onClose={() => setSelected(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
       {selected && <div className="sc-dialog-in sc-central-details">
         <header className="sc-dialog-head"><div><span className="eyebrow">Festival competition</span><h2 className="h-lg">{selected.event.name}</h2></div><button className="sc-close" onClick={() => dialog.current?.close()} aria-label="Close">×</button></header>
