@@ -6,7 +6,7 @@ function Fallback() {
 
 const Trail = lazy(() => import('./DragonTrail').catch(() => ({ default: Fallback })));
 
-/** Content renders independently while the unchanged 3D renderer loads. */
+/** Content and a static dragon render independently while the 3D renderer loads. */
 export default function LazyDragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' }) {
-  return <Suspense fallback={null}><Trail variant={variant} /></Suspense>;
+  return <Suspense fallback={<Fallback />}><Trail variant={variant} /></Suspense>;
 }
