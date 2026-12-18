@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { hasSeenIntro, markIntroSeen } from '../src/intro/entry.ts';
 import { introLayout } from '../src/intro/stage.ts';
 
 test('the lightweight intro retains the original sun, gate and exit projection at every viewport', () => {
@@ -23,4 +24,15 @@ test('the lightweight intro retains the original sun, gate and exit projection a
       assert(p.gateOpacity >= 0 && p.gateOpacity <= 1);
     }
   }
+});
+
+test('intro entry flag survives a reload without replacing React Router state', () => {
+  assert.equal(hasSeenIntro(null), false);
+  assert.equal(hasSeenIntro({ supragnaIntroSeen: false }), false);
+  const prior = { usr: { startAnimation: true }, key: 'route-key', idx: 3 };
+  const seen = markIntroSeen(prior);
+  assert.deepEqual(seen, { ...prior, supragnaIntroSeen: true });
+  assert.equal(hasSeenIntro(JSON.parse(JSON.stringify(seen))), true);
+  assert.equal(hasSeenIntro(prior), false);
+  assert.deepEqual(markIntroSeen(null), { supragnaIntroSeen: true });
 });

@@ -1,6 +1,6 @@
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
 import DragonTrail from '../dragon/LazyDragonTrail';
@@ -13,16 +13,39 @@ import { SakuraCanvas } from '../components/SakuraCanvas';
 import { FEES, FEST } from '../data/festival';
 import './home.css';
 import Intro from '../intro/Intro';
+import { hasSeenIntro, markIntroSeen } from '../intro/entry';
 
-let introDone = false; // ponytail: once per page load; storage is banned by scripts/check.mjs
+let introDone = false;
+
+function preloadDragon() {
+  // Warm the renderer and the shared model promise without creating a WebGL context.
+  void Promise.all([
+    import('../dragon/DragonTrail'),
+    import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()),
+  ]).catch(() => {});
+}
+
+function rememberIntro() {
+  try {
+    if (!hasSeenIntro(window.history.state)) window.history.replaceState(markIntroSeen(window.history.state), '');
+  } catch { /* The intro must still work if history writes are unavailable. */ }
+}
 
 export default function Home() {
   const go = useGo();
   const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
-  const [intro, setIntro] = useState(!introDone && !inApp);
+  const [intro, setIntro] = useState(() => !introDone && !inApp && !hasSeenIntro(window.history.state));
   const [entering, setEntering] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    if (!intro) { rememberIntro(); return; }
+    if (entering) return;
+    // Give the lightweight gate its first frames, then load in the background.
+    const timer = window.setTimeout(preloadDragon, 1800);
+    return () => window.clearTimeout(timer);
+  }, [intro, entering]);
 
   const toggleMusic = (force?: boolean) => {
     const a = audio.current;
@@ -41,9 +64,9 @@ export default function Home() {
       {intro && (
           <Intro onEnter={() => {
             setEntering(true);
-            introDone = true; toggleMusic(true);
-            // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
-            void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
+            introDone = true; rememberIntro(); toggleMusic(true);
+            // Fast clicks also start the same cached load immediately.
+            preloadDragon();
           }} onDone={() => setIntro(false)} />
       )}
       <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>

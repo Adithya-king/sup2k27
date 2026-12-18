@@ -33,7 +33,7 @@ export default function ContactPage() {
           </section>
           <section className="frame ct-card ct-queries">
             <h2 className="tag">Queries</h2>
-            <p className="ct-description">For questions about events, registration or the festival, call either contact below.</p>
+            <p className="ct-description">For questions about events, registration or the festival, call any of the contacts below.</p>
             <ul className="ct-team">{QUERY_CONTACTS.map(c => <li key={c.name}>
               <span className="ct-student-name">{c.name}</span>
               <ContactPhone phone={c.phone} name={c.name} />

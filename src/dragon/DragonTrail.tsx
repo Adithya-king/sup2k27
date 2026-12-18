@@ -20,11 +20,12 @@ import { circleApproach, circleBridge, circleExit, circleSpine } from './schoolC
 export default function DragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
-  const [failed, setFailed] = useState(false);
+  const [showFallback, setShowFallback] = useState(true);
 
   useEffect(() => {
     const cv = ref.current!;
-    const ctx = cv.getContext('2d')!;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduce = motion.matches;
     const PER = 24;
@@ -38,9 +39,14 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     const breath = new Breath();
     const d3 = Dragon3D.tryFor(glRef.current!);
     // Decoration must never prevent navigation, reading or registration.
-    if (!d3) { setFailed(true); return; }
+    if (!d3) return;
     const gl = glRef.current!;
-    const onError = () => setFailed(true), onReady = () => setFailed(false);
+    const onError = () => setShowFallback(true);
+    const onReady = () => {
+      // A restored context may still be waiting on the model.
+      if (gl.dataset.dragonState === 'ready' && gl.style.visibility !== 'hidden') setShowFallback(false);
+      kick();
+    };
     gl.addEventListener('dragonerror', onError);
     gl.addEventListener('dragonready', onReady);
 
@@ -261,7 +267,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
   return (
     <>
-      {failed && <img className="dragon-fallback" src={`${import.meta.env.BASE_URL}images/dragon-head.webp`} alt="" aria-hidden="true" />}
+      {showFallback && <img className="dragon-fallback" src={`${import.meta.env.BASE_URL}images/dragon-head.webp`} alt="" aria-hidden="true" />}
       <canvas ref={glRef} className="dragon-canvas" aria-hidden="true" />
       <canvas ref={ref} className="dragon-canvas dragon-breath-canvas" aria-hidden="true" />
     </>

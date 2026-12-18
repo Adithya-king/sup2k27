@@ -24,3 +24,15 @@ export const DOCUMENT_EVENT_GROUPS: DocumentEventGroup[] = [
   })),
 ];
 export const DOCUMENT_EVENT_COUNT = DOCUMENT_EVENT_GROUPS.reduce((count, group) => count + group.events.length, 0);
+
+/** A shared, case-insensitive search over published names, departments and descriptions. */
+export function filterEventGroups(groups: DocumentEventGroup[], query: string) {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return groups.map(group => ({
+    group,
+    entries: group.events.filter(({ event }) => {
+      const searchable = `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase();
+      return words.every(word => searchable.includes(word));
+    }),
+  })).filter(({ entries }) => entries.length);
+}
