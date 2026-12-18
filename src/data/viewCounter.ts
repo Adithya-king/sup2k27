@@ -27,3 +27,17 @@ export function recordVisit(): Promise<number | null> {
   }
   return visit;
 }
+
+/** Read the latest count without recording another visit. */
+export async function readVisitCount(): Promise<number | null> {
+  const initial = await recordVisit();
+  try {
+    const response = await fetch(`https://firestore.googleapis.com/v1/${database}/documents/siteCounters/home?key=${encodeURIComponent(apiKey)}`);
+    if (!response.ok) return initial;
+    const result = await response.json() as { fields?: { count?: { integerValue?: string } } };
+    const count = Number(result.fields?.count?.integerValue);
+    return Number.isSafeInteger(count) && count >= 0 ? count : initial;
+  } catch {
+    return initial;
+  }
+}

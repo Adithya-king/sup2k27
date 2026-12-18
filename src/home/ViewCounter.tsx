@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
 import { FaEye } from 'react-icons/fa6';
-import { recordVisit } from '../data/viewCounter';
+import { readVisitCount } from '../data/viewCounter';
 
 export default function ViewCounter() {
   const [views, setViews] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
-    void recordVisit().then(count => { if (active) setViews(count); });
-    return () => { active = false; };
+    const refresh = () => {
+      void readVisitCount().then(count => { if (active) setViews(count); });
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refresh);
+    };
   }, []);
 
   return (
