@@ -115,7 +115,6 @@ export default function Home() {
               <a className="btn" href={siteHref('/register')} onClick={go('/register')}>Register now <span className="arrow" aria-hidden="true">→</span></a>
               <a className="btn ghost" href={siteHref('/events')} onClick={go('/events')}>See all events</a>
             </div>
-            <ViewCounter />
           </div>
           <span className="h-scroll fineprint" aria-hidden="true">Scroll · follow the dragon</span>
         </section>
@@ -200,10 +199,13 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
-      <button className="h-sound" onClick={() => toggleMusic()} aria-pressed={playing} aria-label={playing ? 'Mute music' : 'Play music'}>
-        <span className="h-sound-bars" aria-hidden="true"><i /><i /><i /></span>
-        <span className="fineprint">{playing ? 'Sound on' : 'Sound off'}</span>
-      </button>
+      <div className="h-corner-controls">
+        <button className="h-sound" onClick={() => toggleMusic()} aria-pressed={playing} aria-label={playing ? 'Mute music' : 'Play music'}>
+          <span className="h-sound-bars" aria-hidden="true"><i /><i /><i /></span>
+          <span className="fineprint">{playing ? 'Sound on' : 'Sound off'}</span>
+        </button>
+        <ViewCounter />
+      </div>
       </div>
     </>
   );
