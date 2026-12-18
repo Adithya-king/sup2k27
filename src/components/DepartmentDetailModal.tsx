@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { CompetitionEvent, EngineeringDepartment } from '../data/engineeringDepartments';
+import { phoneHref } from '../data/phone';
 
 interface DepartmentDetailModalProps {
   dept: EngineeringDepartment | null;
@@ -213,7 +214,7 @@ export const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
                 Student Lead
               </span>
               <div style={{ color: '#f8ebcb', fontSize: '0.86rem', marginTop: '2px' }}>
-                {dept.studentLead.name} ({dept.studentLead.phone})
+                {dept.studentLead.name} (<a href={phoneHref(dept.studentLead.phone)}>{dept.studentLead.phone}</a>)
               </div>
             </div>
           </div>
@@ -434,7 +435,7 @@ export const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
                     Coordinators:{' '}
                     {evt.coordinators.map((c, i) => (
                       <span key={i} style={{ color: '#f8ebcb', marginRight: '6px' }}>
-                        {c.name} ({c.contact})
+                        {c.name} ({phoneHref(c.contact) ? <a href={phoneHref(c.contact)}>{c.contact}</a> : c.contact})
                       </span>
                     ))}
                   </div>

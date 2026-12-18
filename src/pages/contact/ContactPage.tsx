@@ -28,8 +28,8 @@ export default function ContactPage() {
               {SOCIALS.map(s => <a key={s.id} href={s.href} target="_blank" rel="noreferrer"><SocialIcon id={s.id} /> {s.handle}</a>)}
             </div>
             <h3 className="tag">Venue</h3>
-            <p className="ct-venue">Siddhartha Academy of Higher Education<br />Kanuru, Vijayawada, Andhra Pradesh</p>
-            <a className="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Siddhartha+Academy+of+Higher+Education+Vijayawada" target="_blank" rel="noreferrer">See the area</a>
+            <p className="ct-venue">Velagapudi Ramakrishna Siddhartha Engineering College<br />Siddhartha Academy of Higher Education, Kanuru, Vijayawada, Andhra Pradesh</p>
+            <a className="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Velagapudi+Ramakrishna+Siddhartha+Engineering+College%2C+Siddhartha+Academy+of+Higher+Education%2C+Kanuru%2C+Vijayawada" target="_blank" rel="noreferrer">See the area</a>
           </section>
           <section className="frame ct-card ct-queries">
             <h2 className="tag">Queries</h2>
