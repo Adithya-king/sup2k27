@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useSyncExternalStore } from 'react';
+import { getDecorationQuality, subscribeDecorationQuality } from '../dragon/mobileQuality';
 
 interface Petal {
   x: number;
@@ -24,10 +25,12 @@ const SAKURA_COLORS = [
 
 export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const quality = useSyncExternalStore(subscribeDecorationQuality, getDecorationQuality);
+  const lite = quality === 'lite' || quality === 'static';
 
   useEffect(() => {
     // Respect user's reduced-motion preference
-    if (paused) return;
+    if (paused || lite) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const canvas = canvasRef.current;
@@ -144,17 +147,19 @@ export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false })
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      if (getDecorationQuality() === 'lite' || getDecorationQuality() === 'static') ctx.clearRect(0, 0, width, height);
       window.removeEventListener('resize', handleResize);
       motion.removeEventListener('change', updateActivity);
       document.removeEventListener('visibilitychange', updateActivity);
     };
-  }, [paused]);
+  }, [paused, lite]);
 
   return (
     <canvas
       ref={canvasRef}
       className="sakura-canvas"
       aria-hidden="true"
+      hidden={lite}
       style={{
         position: 'fixed',
         top: 0,

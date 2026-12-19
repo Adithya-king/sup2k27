@@ -15,10 +15,13 @@ import { FEES, FEST } from '../data/festival';
 import './home.css';
 import Intro from '../intro/Intro';
 import { hasSeenIntro, markIntroSeen } from '../intro/entry';
+import { getDecorationQuality } from '../dragon/mobileQuality';
 
 let introDone = false;
 
 function preloadDragon() {
+  const quality = getDecorationQuality();
+  if (quality === 'lite' || quality === 'static') return;
   // Warm the renderer and the shared model promise without creating a WebGL context.
   void Promise.all([
     import('../dragon/DragonTrail'),
@@ -42,8 +45,8 @@ export default function Home() {
 
   useEffect(() => {
     if (!intro) { rememberIntro(); return; }
-    if (entering) return;
-    // Give the lightweight gate its first frames, then load in the background.
+    if (entering || getDecorationQuality() !== 'desktop') return;
+    // Preserve desktop preloading. Phones wait for entry before downloading the GLB.
     const timer = window.setTimeout(preloadDragon, 1800);
     return () => window.clearTimeout(timer);
   }, [intro, entering]);
@@ -73,7 +76,7 @@ export default function Home() {
       <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>
       <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />
       <div className="sp-ground" aria-hidden="true" />
-      <SakuraCanvas paused={intro && !entering} />
+      <SakuraCanvas paused={intro && (!entering || getDecorationQuality() !== 'desktop')} />
       {!intro && <DragonTrail />}
       <SiteNav />
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createIntroStage } from './stage';
+import { getDecorationQuality, LiteFrameGate } from '../dragon/mobileQuality';
 import './intro.css';
 
 /**
@@ -24,9 +25,13 @@ export default function Intro({ onEnter, onDone }: { onEnter: () => void; onDone
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0, disposed = false;
     const start = performance.now();
+    const quality = getDecorationQuality();
+    const mobile = quality !== 'desktop';
+    const frameGate = new LiteFrameGate();
     const frame = (now: number) => {
       raf = 0;
-      if (disposed || document.hidden) return;
+      if (disposed || document.hidden) { frameGate.reset(); return; }
+      if (mobile && !motion.matches && !frameGate.take(now)) { kick(); return; }
       const time = motion.matches ? 2 : (now - start) / 1000;
       const out = leaveAt.current ? Math.min(1, (now - leaveAt.current) / 1300) : 0;
       stage?.draw(time, out, motion.matches);
@@ -34,7 +39,7 @@ export default function Intro({ onEnter, onDone }: { onEnter: () => void; onDone
       if ((!motion.matches && time < 1.8) || (leaveAt.current && out < 1)) kick();
     };
     const kick = () => { if (!raf && !disposed) raf = requestAnimationFrame(frame); };
-    const stage = createIntroStage(canvas, kick);
+    const stage = createIntroStage(canvas, kick, mobile ? (quality === 'full' ? 1.25 : 0.75) : 1.75);
     if (!stage) canvas.parentElement?.classList.add('in-no-gl');
     redraw.current = kick;
     const observer = new ResizeObserver(kick);

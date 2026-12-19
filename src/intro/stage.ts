@@ -25,7 +25,7 @@ function texture(stops: [number, string][]) {
 
 /** The original perspective compensation cancels depth for every flat, unrotated layer.
  * Drawing that exact screen projection avoids importing/compiling Three.js before entry. */
-export function createIntroStage(canvas: HTMLCanvasElement, requestDraw: () => void) {
+export function createIntroStage(canvas: HTMLCanvasElement, requestDraw: () => void, maxDpr = 1.75) {
   const context = canvas.getContext('2d', { alpha: true });
   const sun = texture([[0, '#e2392f'], [0.45, '#b3121f'], [1, '#6d0b12']]);
   const glow = texture([[0, 'rgba(194,22,31,0.55)'], [0.5, 'rgba(194,22,31,0.18)'], [1, 'rgba(194,22,31,0)']]);
@@ -37,7 +37,7 @@ export function createIntroStage(canvas: HTMLCanvasElement, requestDraw: () => v
   return {
     draw(time: number, out: number, reduced: boolean) {
       const width = canvas.clientWidth, height = canvas.clientHeight;
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+      const ratio = Math.min(window.devicePixelRatio || 1, maxDpr);
       if (width !== previousWidth || height !== previousHeight || ratio !== previousRatio) {
         canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
         previousWidth = width; previousHeight = height; previousRatio = ratio;
