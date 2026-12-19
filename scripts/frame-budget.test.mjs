@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FrameBudget } from '../src/dragon/frameBudget.ts';
+import './mobile-quality.test.mjs';
 test('phone rendering retains 60 Hz cadence on high refresh screens',()=>{
  for(const hz of [60,90,120,144]) {
   const budget=new FrameBudget();let draws=0;

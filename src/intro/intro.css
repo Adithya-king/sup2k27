@@ -29,6 +29,10 @@
 .in.is-leaving .in-copy { transition: opacity 0.3s, transform 0.5s var(--ease-out); opacity: 0; transform: translateY(20px); }
 .in.is-leaving .in-vertical { opacity: 0; transition: opacity 0.3s; }
 
+/* Mobile text is immediately readable; the decorative gate/sun still animate. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 760px) {
+  .in-copy > * { animation: none; }
+}
 @media (max-width: 640px) {
   .in-vertical { display: none; }
 }

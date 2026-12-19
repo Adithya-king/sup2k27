@@ -4,6 +4,7 @@ import { Dragon3D, loadDragon } from './dragon3d';
 import { waypointDistance, easeScrollTravel } from './waypointMotion';
 import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
+import { downgradeMobileTier, getDecorationQuality, getMobileTier, isPhone, LiteFrameGate, MobileFrameHealth } from './mobileQuality';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
 import { schoolFlightLane } from './schoolFlightLane';
@@ -37,7 +38,11 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     let trig: number[] = [], sAt: number[] = [], settle: boolean[] = [];
     let s = NaN, t = 0, last = performance.now(), raf = 0, disposed = false;
     const breath = new Breath();
-    const d3 = Dragon3D.tryFor(glRef.current!);
+    const d3 = Dragon3D.tryFor(glRef.current!, getDecorationQuality() === 'lite');
+    const health = new MobileFrameHealth();
+    const liteGate = new LiteFrameGate();
+    let mobile = false, onStageLast = false, liteLast = false;
+    let breathCleared = false;
     // Decoration must never prevent navigation, reading or registration.
     if (!d3) return;
     const gl = glRef.current!;
@@ -54,11 +59,14 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       const previousTarget = path ? target() : NaN;
       const previousLength = L;
       vw = cv.clientWidth; vh = cv.clientHeight;
+      mobile = isPhone(vw, vh, window.matchMedia('(pointer: coarse)').matches);
+      health.reset(); liteGate.reset();
+      breathCleared = false;
       dpr = Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1 : 2);
       if (cv.width !== Math.round(vw * dpr)) cv.width = Math.round(vw * dpr);
       if (cv.height !== Math.round(vh * dpr)) cv.height = Math.round(vh * dpr);
       W = vw <= 760 ? mobileBodyWidth(vw) : variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
-      d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1.5 : 1.75));
+      d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, mobile && getMobileTier() === 'lite' ? 0.75 : vw <= 760 ? 1.5 : 1.75));
       L = d3.lengthFor(W, true);
       const sy = window.scrollY;
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
@@ -205,21 +213,42 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
     const frame = (now: number) => {
       raf = 0;
-      if (disposed || document.hidden) return;
-      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
-      last = now;
+      if (disposed || document.hidden) { health.reset(); liteGate.reset(); return; }
       if (document.querySelector('.tx-mobile, .tx[data-phase="opening"], .tx[data-phase="waiting"]')) {
         // The transition owns the screen. Avoid skinning two dragons at once.
+        health.reset(); liteGate.reset(); last = now;
         if (!reduce) raf = requestAnimationFrame(frame);
         return;
       }
+      const quality = mobile ? getMobileTier() : 'desktop';
+      if (quality === 'static') return; // The lazy wrapper will remove both canvases.
+      if (mobile && quality !== 'desktop' && health.observe(now, quality, !reduce && d3.ready && onStageLast)) {
+        downgradeMobileTier(quality);
+        if (!reduce) raf = requestAnimationFrame(frame);
+        return;
+      }
+      const lite = quality === 'lite';
+      if (lite !== liteLast) {
+        liteLast = lite;
+        liteGate.reset();
+        breathCleared = false;
+        d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, lite ? 0.75 : vw <= 760 ? 1.5 : 1.75));
+      }
+      if (mobile && gl.dataset.dragonQuality !== quality) gl.dataset.dragonQuality = quality;
+      // Cap ALL decorative work, not just the WebGL draw call.
+      if (lite && !reduce && !liteGate.take(now)) { raf = requestAnimationFrame(frame); return; }
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      last = now;
       if (!reduce) t += dt;
       const tg = target();
       const next = easeScrollTravel(s, tg, dt, reduce);
       const travelSpeed = Number.isFinite(s) && dt > 0 ? Math.abs(next - s) / (dt * W) : 0;
       s = next;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, vw, vh);
+      if (!lite || !breathCleared) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, vw, vh);
+        breathCleared = lite;
+      }
       if (path) {
         const sy = window.scrollY;
         const followsCircles = circleRange && s >= circleRange[0] - W * 2 && s <= circleRange[1] + W * 2;
@@ -228,20 +257,23 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
           .map(p => ({ x: p.x, y: p.y - sy, z: 0 }));
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
+        onStageLast = onStage;
         L = d3.lengthFor(W, true);
         const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
         if (onStage && d3.ready) d3.setSpine(spine, W, profileStart, travelSpeed);
         else d3.visible = false;
         d3.render();
-        const mouth = d3.mouth(W);
-        breath.update(dt, t, mouth, W, reduce || variant === 'about' ? 'off' : 'cycle', d3.jawOpen());
-        breath.draw(ctx, mouth, W);
+        if (!lite) {
+          const mouth = d3.mouth(W);
+          breath.update(dt, t, mouth, W, reduce || variant === 'about' ? 'off' : 'cycle', d3.jawOpen());
+          breath.draw(ctx, mouth, W);
+        }
       }
       if (!reduce) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const onMotion = () => { reduce = motion.matches; last = performance.now(); kick(); };
-    const onVisibility = () => { if (!document.hidden) { last = performance.now(); kick(); } };
+    const onMotion = () => { reduce = motion.matches; health.reset(); liteGate.reset(); last = performance.now(); kick(); };
+    const onVisibility = () => { health.reset(); liteGate.reset(); if (!document.hidden) { last = performance.now(); kick(); } };
     motion.addEventListener('change', onMotion);
     document.addEventListener('visibilitychange', onVisibility);
 

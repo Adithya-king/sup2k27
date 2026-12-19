@@ -21,13 +21,13 @@ export function loadDragon() {
 export const headReach = (width: number) => width * 3;
 
 export class Dragon3D {
-  static tryFor(canvas: HTMLCanvasElement) {
-    try { return Dragon3D.for(canvas); }
+  static tryFor(canvas: HTMLCanvasElement, lite = false) {
+    try { return Dragon3D.for(canvas, true, lite); }
     catch { canvas.dataset.dragonState = 'unavailable'; return null; }
   }
-  static for(canvas: HTMLCanvasElement, loadModel = true) {
+  static for(canvas: HTMLCanvasElement, loadModel = true, lite = false) {
     let dragon = instances.get(canvas);
-    if (!dragon) instances.set(canvas, dragon = new Dragon3D(canvas, loadModel));
+    if (!dragon) instances.set(canvas, dragon = new Dragon3D(canvas, loadModel, lite));
     return dragon;
   }
   readonly renderer: THREE.WebGLRenderer;
@@ -69,9 +69,9 @@ export class Dragon3D {
     this.renderer.domElement.dispatchEvent(new Event('dragonready'));
   };
 
-  constructor(canvas: HTMLCanvasElement, loadModel = true) {
+  constructor(canvas: HTMLCanvasElement, loadModel = true, lite = false) {
     canvas.dataset.dragonState = 'loading';
-    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !lite });
     canvas.addEventListener('webglcontextlost', this.onContextLost);
     canvas.addEventListener('webglcontextrestored', this.onContextRestored);
     this.motionQuery.addEventListener('change', this.onMotionChange);

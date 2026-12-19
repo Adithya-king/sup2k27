@@ -1,10 +1,11 @@
 import { resetScrollPosition } from './utils/scrollController';
 import { recordVisit } from './data/viewCounter';
 import PageMetadata from './site/PageMetadata';
-import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
+import { phoneTransition, prepareMobileTransition, releaseMobileTransition } from './transition/mobilePlayback';
+import { getDecorationQuality, subscribeDecorationQuality } from './dragon/mobileQuality';
 import FallbackTransition from './transition/FallbackTransition';
 import { useNavigate, useLocation } from "react-router-dom";
-import { useState, useRef, useLayoutEffect, useEffect, lazy, Suspense, useCallback, startTransition } from "react";
+import { useState, useRef, useLayoutEffect, useEffect, lazy, Suspense, useCallback, startTransition, useSyncExternalStore } from "react";
 
 /** Runs only when the destination and its lazy page have committed inside Suspense. */
 function RouteReady({ route, onReady }: { route: string; onReady: (route: string) => void }) {
@@ -87,13 +88,15 @@ const pageList = [
 
 export default function App() {
   useEffect(() => { void recordVisit(); }, []);
+  const quality = useSyncExternalStore(subscribeDecorationQuality, getDecorationQuality);
+  const lite = quality === 'lite' || quality === 'static';
   const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
   useCanonicalUrl("https://supragna2k27.in");
   useEffect(() => {
-    if (!phoneTransition()) return;
-    const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
-    return () => clearTimeout(timer);
-  }, []);
+    // Mobile sprite sheets are decoded only when a full-quality navigation begins.
+    // Avoid allocating tens of MB and competing with the initial page/intro.
+    if (lite) releaseMobileTransition();
+  }, [lite]);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -169,7 +172,7 @@ export default function App() {
     }
     setRouteError(false);
     void preloadRoute(path).catch(() => {});
-    if (!transition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!transition || lite || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       void preloadRoute(path).then(() => {
         if (request !== navigationRequest.current) return;
         startTransition(() => navigate(path, { state: { startAnimation: true } }));

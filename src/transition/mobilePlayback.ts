@@ -3,6 +3,8 @@ import landscape from '../../public/images/transition/landscape.json';
 
 export const phoneTransition = () => window.innerWidth <= 760 || (window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) <= 760);
 const cache = new Map<string, Promise<{ image: HTMLImageElement; fireImage: HTMLImageElement }>>();
+/** Drop references to decoded sheets when adaptive Lite mode takes over. */
+export function releaseMobileTransition() { cache.clear(); }
 export function prepareMobileTransition() {
   const name = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
   if (!cache.has(name)) {
