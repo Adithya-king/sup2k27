@@ -26,7 +26,7 @@ export default function AboutUs() {
             <h2 className="h-lg">One campus, <span className="gold">two days</span></h2>
           </div>
           <div className="in-prose">
-            <p>Six central events bring students together: {new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(POSTER_CENTRAL_EVENTS.map(({ event }) => event.name))}. Check each event’s eligibility before registering.</p>
+            <p>Central events bring students together: {new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(POSTER_CENTRAL_EVENTS.map(({ event }) => event.name))}. Check each event’s eligibility before registering.</p>
             <p>Alongside them, each of the five schools runs its own central-level competitions: Engineering, Science, Management, Arts &amp; Commerce, and Law.</p>
             <p>Registration is per person: Rs. 300 for one day or Rs. 500 for both days.</p>
             <div className="h-actions">

@@ -50,8 +50,7 @@ export const COMMITTEE = {
 };
 
 const centralKanji: Record<string, string> = {
-  'robo-war': '戦', gatequest: '門', 'ai-video-innovation': '映',
-  'e-poster': '絵', 'e-revive': '再', pitchcraft: '商',
+  'robo-war': '戦', gatequest: '門', pitchcraft: '商',
 };
 
 export const CENTRAL_EVENTS = Object.values(OFFICIAL_CENTRAL_EVENTS).map(event => ({

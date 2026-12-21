@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NAV_LINKS, useGo, siteHref } from './nav';
-import jubileeLogo from '../assets/golden-jubilee-logo.webp';
 import './site.css';
 
 const LINKS = [...NAV_LINKS, { href: '/register', label: 'Register', kanji: '登' }];
@@ -31,7 +30,6 @@ export default function SiteNav() {
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="sn-in">
         <a href={siteHref('/')} className="sn-crest" onClick={e => { setMenuOpen(false); goDirect('/')(e); }} aria-label="SUPRAGNA 2K27 home">
-          <img className="sn-jubilee-logo" src={jubileeLogo} alt="" width="40" height="40" />
           <span className="sn-word">SUPRAGNA</span>
           <span className="sn-year">2K27</span>
         </a>
