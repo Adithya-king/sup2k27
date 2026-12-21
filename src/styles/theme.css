@@ -216,6 +216,10 @@ a.medallion:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 0 3
 [data-enter] > *:nth-child(5) { animation-delay: 360ms; }
 [data-enter] > *:nth-child(n+6) { animation-delay: 450ms; }
 
+@media (max-width: 760px), (pointer: coarse) and (max-height: 760px) {
+  .frame { backdrop-filter: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
 }

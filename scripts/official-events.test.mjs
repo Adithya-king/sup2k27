@@ -7,10 +7,10 @@ import { CENTRAL_EVENTS } from '../src/data/festival.ts';
 import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT, filterEventGroups } from '../src/data/documentEvents.ts';
 import { registrationContext } from '../src/data/registrationContext.ts';
 
-test('the complete catalogue has 62 unique events with valid registration links', () => {
+test('the complete catalogue has 59 unique events with valid registration links', () => {
   const entries = DOCUMENT_EVENT_GROUPS.flatMap(group => group.events);
-  assert.equal(DOCUMENT_EVENT_COUNT, 62);
-  assert.equal(new Set(entries.map(({ event }) => event.id)).size, 62);
+  assert.equal(DOCUMENT_EVENT_COUNT, 59);
+  assert.equal(new Set(entries.map(({ event }) => event.id)).size, 59);
   for (const { event, registrationHref } of entries) {
     assert.ok(event.sourceDocument);
     assert.equal(registrationContext(new URLSearchParams(registrationHref.split('?')[1])).invalid, false);
@@ -18,7 +18,7 @@ test('the complete catalogue has 62 unique events with valid registration links'
 });
 
 test('school and department counts match the supplied catalogue', () => {
-  assert.equal(CENTRAL_EVENTS.length, 6);
+  assert.equal(CENTRAL_EVENTS.length, 3);
   const counts = Object.fromEntries(Object.values(schoolsConfigMap).map(school => [
     school.id, school.departments.reduce((n, department) => n + department.events.length, 0),
   ]));

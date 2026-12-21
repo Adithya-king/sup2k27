@@ -1,4 +1,6 @@
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
+import jubileeLogo from '../assets/golden-jubilee-logo.webp';
+import academyLogo from '../assets/sahe-academy-mark.webp';
 import PageMetadata from '../site/PageMetadata';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -63,7 +65,7 @@ export default function Home() {
     <>
       <PageMetadata>
         <title>SUPRAGNA 2K27 | 19 & 20 February 2027 | Siddhartha Academy of Higher Education</title>
-        <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Six central events and competitions across five schools." />
+        <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Central events and competitions across five schools." />
       </PageMetadata>
       {intro && (
           <Intro onEnter={() => {
@@ -92,15 +94,18 @@ export default function Home() {
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
           <div className="wrap h-hero-in" data-enter>
             <div className="h-presenter">
+              <img className="h-presenter-academy" src={academyLogo} width={147} height={192} alt="Siddhartha Academy of Higher Education, Vijayawada" />
               <p className="eyebrow">
                 <span>Siddhartha Academy of Higher Education</span>
+                <span className="h-presenter-note">(Deemed to be University u/s 3 of UGC Act, 1956)</span>
                 <span className="h-presents">Presents</span>
               </p>
               <img
-                src={siteHref('/images/sahe-academy-logo.png')}
-                width={419}
-                height={477}
-                alt="Siddhartha Academy of Higher Education, Vijayawada"
+                className="h-presenter-jubilee"
+                src={jubileeLogo}
+                width={160}
+                height={160}
+                alt="Golden Jubilee 1977–2027"
               />
             </div>
             <h1 className="h-crest">
@@ -133,7 +138,7 @@ export default function Home() {
             <div>
               <p className="lede">
                 SUPRAGNA 2K27 is the central-level festival of {FEST.institution} ({FEST.institutionNote}).
-                For two days the whole campus competes: six central events with event-specific eligibility, and a full slate of
+                For two days the whole campus competes: {POSTER_CENTRAL_EVENTS.length} central events with event-specific eligibility, and a full slate of
                 competitions run by each of the five schools.
               </p>
               <dl className="h-stats">
@@ -151,7 +156,7 @@ export default function Home() {
             <div className="sec-head">
               <span className="eyebrow">祭 · Updated event lineup</span>
               <h2 id="central-h" className="h-lg">Central <span className="gold">events</span></h2>
-              <p className="fineprint">Six central events · Explore school competitions below</p>
+              <p className="fineprint">{POSTER_CENTRAL_EVENTS.length} central events · Explore school competitions below</p>
             </div>
             <CentralEventsGrid compact />
           </div>
