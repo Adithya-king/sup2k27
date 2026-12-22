@@ -687,22 +687,22 @@ const catalogue: Record<string, CompetitionEvent[]> = {
   ],
   "mca": [
     {
-      id: "mca-1",
-      name: "MedhaX",
+      id: "mca-ai-video-innovation",
+      name: "AI Video Innovation Challenge",
       category: "Technical",
       tagline: "",
       prizePool: "To be announced",
-      schedule: "To be announced",
-      venue: "To be announced",
+      schedule: "19 Feb 2027, 2:00 PM–3:00 PM",
+      venue: "MCA Lab (EEE Block)",
       teamSize: "To be announced",
-      about: "Showcase original research, discoveries and innovative solutions; promote scientific exploration, interdisciplinary collaboration and technological advancement.",
+      about: "Explore creative video innovation using AI tools.",
       rules: [],
       coordinators: [
-        {name: "Mrs. M. Prasanna Lakshmi",contact: "9491753743",role: "Faculty coordinator"},
-        {name: "Mrs. M. Sai Kumari",contact: "9247783043",role: "Faculty coordinator"},
+        { name: "Dr. B. Lakshmi", contact: "", role: "Faculty coordinator" },
+        { name: "Mrs. P. Mounica", contact: "", role: "Faculty coordinator" },
       ],
-      eligibility: "Any UG/PG students",
-      sourceDocument: "SUPRAGNA 2K27 - Complete Event Catalogue",
+      eligibility: "Not specified",
+      sourceDocument: "Computer Applications, School of Science event update",
     },
     {
       id: "mca-2",
@@ -710,8 +710,8 @@ const catalogue: Record<string, CompetitionEvent[]> = {
       category: "Technical",
       tagline: "",
       prizePool: "To be announced",
-      schedule: "To be announced",
-      venue: "To be announced",
+      schedule: "19 Feb 2027, 11:00 AM–12:00 PM",
+      venue: "MCA Lab (EEE Block)",
       teamSize: "To be announced",
       about: "Analyse program behaviour, identify coding errors and develop effective debugging solutions; demonstrate logic and coding accuracy.",
       rules: [],
@@ -723,40 +723,23 @@ const catalogue: Record<string, CompetitionEvent[]> = {
       sourceDocument: "SUPRAGNA 2K27 - Complete Event Catalogue",
     },
     {
-      id: "mca-3",
-      name: "Code Storm",
+      id: "mca-1",
+      name: "Medhax",
       category: "Technical",
       tagline: "",
       prizePool: "To be announced",
-      schedule: "To be announced",
-      venue: "To be announced",
+      schedule: "19 Feb 2027, 11:00 AM–4:00 PM",
+      venue: "S & H 2 Lab - 208",
       teamSize: "To be announced",
-      about: "Solve programming challenges, explore creative ideas and develop technical solutions.",
+      about: "Showcase original research, discoveries and innovative solutions; promote scientific exploration, interdisciplinary collaboration and technological advancement.",
       rules: [],
       coordinators: [
-        {name: "Dr. K. Anji Reddy",contact: "9949085558",role: "Faculty coordinator"},
-        {name: "Mr. J. Hari Krishna",contact: "9849311247",role: "Faculty coordinator"},
+        {name: "Mrs. M. Prasanna Lakshmi",contact: "9491753743",role: "Faculty coordinator"},
+        {name: "Mrs. M. Sai Kumari",contact: "9247783043",role: "Faculty coordinator"},
       ],
       eligibility: "Any UG/PG students",
       sourceDocument: "SUPRAGNA 2K27 - Complete Event Catalogue",
     },
-    {
-      id: "mca-4",
-      name: "StartUp Spark",
-      category: "Management",
-      tagline: "",
-      prizePool: "To be announced",
-      schedule: "To be announced",
-      venue: "To be announced",
-      teamSize: "To be announced",
-      about: "Present entrepreneurial ideas, business models and solutions to real-world challenges.",
-      rules: [],
-      coordinators: [
-        {name: "Dr. B. Srinivas",contact: "9293704159",role: "Faculty coordinator"},
-      ],
-      eligibility: "Any UG/PG students",
-      sourceDocument: "SUPRAGNA 2K27 - Complete Event Catalogue",
-    }
   ],
   "bsc-cs": [
     {
@@ -1056,7 +1039,7 @@ OFFICIAL_DEPARTMENTS["mba"].name = "Business Management";
 OFFICIAL_DEPARTMENTS["mba"].domain = "Management, Markets & Leadership";
 OFFICIAL_DEPARTMENTS["mba"].description = "Formal and informal management events covering business knowledge, stock trading, product ideas, leadership, auctions and cinema quizzes.";
 OFFICIAL_DEPARTMENTS["mca"].domain = "Research, Programming & Entrepreneurship";
-OFFICIAL_DEPARTMENTS["mca"].description = "Computer Applications events bring together original research, debugging, coding challenges and startup ideas for undergraduate and postgraduate students.";
+OFFICIAL_DEPARTMENTS["mca"].description = "Computer Applications hosts the AI Video Innovation Challenge, Debug Quest and Medhax.";
 OFFICIAL_DEPARTMENTS["me"].domain = "Technical Knowledge, Drafting & Manufacturing";
 OFFICIAL_DEPARTMENTS["me"].description = "Mechanical Engineering competitions cover technical quizzes, AutoCAD drafting, engine assembly, impromptu speaking and lathe machining.";
 
