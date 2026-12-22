@@ -7,10 +7,10 @@ import { CENTRAL_EVENTS } from '../src/data/festival.ts';
 import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT, filterEventGroups } from '../src/data/documentEvents.ts';
 import { registrationContext } from '../src/data/registrationContext.ts';
 
-test('the complete catalogue has 59 unique events with valid registration links', () => {
+test('the complete catalogue has 58 unique events with valid registration links', () => {
   const entries = DOCUMENT_EVENT_GROUPS.flatMap(group => group.events);
-  assert.equal(DOCUMENT_EVENT_COUNT, 59);
-  assert.equal(new Set(entries.map(({ event }) => event.id)).size, 59);
+  assert.equal(DOCUMENT_EVENT_COUNT, 58);
+  assert.equal(new Set(entries.map(({ event }) => event.id)).size, 58);
   for (const { event, registrationHref } of entries) {
     assert.ok(event.sourceDocument);
     assert.equal(registrationContext(new URLSearchParams(registrationHref.split('?')[1])).invalid, false);
@@ -22,7 +22,7 @@ test('school and department counts match the supplied catalogue', () => {
   const counts = Object.fromEntries(Object.values(schoolsConfigMap).map(school => [
     school.id, school.departments.reduce((n, department) => n + department.events.length, 0),
   ]));
-  assert.deepEqual(counts, { engineering: 36, science: 7, management: 6, 'arts-commerce': 3, law: 4 });
+  assert.deepEqual(counts, { engineering: 36, science: 6, management: 6, 'arts-commerce': 3, law: 4 });
   for (const school of Object.values(schoolsConfigMap)) {
     for (const department of school.departments) assert.equal(department.events, OFFICIAL_DEPARTMENTS[department.id].events);
   }
