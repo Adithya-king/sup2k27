@@ -30,6 +30,8 @@
 .pt-row { list-style: none; display: grid; gap: 14px; width: 100%; }
 .pt-row.n1 { grid-template-columns: 1fr; }
 .pt-row.n2 { grid-template-columns: repeat(2, 1fr); }
+.pt-row.n3, .pt-row.n5, .pt-row.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pt-row.n7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pt-row.n4 { grid-template-columns: repeat(4, 1fr); }
 .pt-slot { display: grid; place-items: center; align-content: center; gap: 10px; min-height: 160px; }
 .pt-row.n1 .pt-slot { min-height: 220px; }
@@ -45,8 +47,10 @@
 @media (max-width: 900px) {
   .in-split, .ct-grid { grid-template-columns: 1fr; }
   .pt-row.n4 { grid-template-columns: repeat(2, 1fr); }
+  .pt-row.n3, .pt-row.n5, .pt-row.n6, .pt-row.n7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) { .pt-row.n2, .pt-row.n4, .ct-team { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pt-row.n3, .pt-row.n5, .pt-row.n6, .pt-row.n7 { grid-template-columns: 1fr; } }
 
 /* Public contact directory: names and phone links remain aligned in each column. */
 .ct-team { gap: 24px 20px; }

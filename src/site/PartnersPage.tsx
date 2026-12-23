@@ -7,7 +7,7 @@ import '../pages/inner.css';
 export default function PartnersPage({ kind }: { kind: 'sponsors' | 'media' }) {
   const go = useGo();
   const sponsors = kind === 'sponsors';
-  const tiers = sponsors ? [['Title Partner', 1], ['Associate Partners', 2], ['Event Partners', 4]] as const : [['Media Partners', 4], ['Outreach Partners', 4]] as const;
+  const tiers = sponsors ? [['Title Sponsor', 1], ['Powered By Sponsors', 3], ['Associate Sponsors', 5], ['Co-Sponsors', 6], ['Event / Activity Sponsors', 7]] as const : [['Media Partners', 4], ['Outreach Partners', 4]] as const;
   return (
     <PageShell kanji={sponsors ? '援' : '報'} eyebrow={sponsors ? 'Sponsors' : 'Media partners'}
       title={sponsors ? <>Partners <span className="gold">of the festival</span></> : <>Media <span className="gold">partners</span></>}
