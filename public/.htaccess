@@ -15,4 +15,16 @@ RewriteRule ^ index.html [L]
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+  # Reusable public assets; keep unversioned URLs reasonably short-lived.
+  <FilesMatch "\.(?:webp|png|jpe?g|svg|woff2?|glb|mp3|pdf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Vite content hashes change with the asset bytes, so immutable caching is safe.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(?:js|css|webp|png|jpe?g|svg|woff2?|pdf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/wasm
 </IfModule>

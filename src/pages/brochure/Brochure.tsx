@@ -16,7 +16,7 @@ export default function Brochure() {
   const [page, setPage] = useState(0);
   return (
     <PageShell kanji="冊" eyebrow="Brochure" title={<>The festival <span className="gold">brochure</span></>}
-      lede="Every event, school and detail in one PDF.">
+      lede="Festival planning preview. Refer to Events for the current catalogue, schedules and rules.">
       <PageMetadata><title>Brochure | SUPRAGNA 2K27</title></PageMetadata>
       <section className="sp-section br">
         <div className="wrap">
