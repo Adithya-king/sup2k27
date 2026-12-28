@@ -11,6 +11,8 @@ type Person = { name: string; role: string; phone?: string };
 type Group = { id: string; label: string; people: Person[]; x: number; y: number };
 
 const groups: Group[] = [
+  { id: 'co-patron', label: 'Co-patron', x: 440, y: 960, people: [{ name: 'Dr. B. Panduranga Rao', role: 'Co-patron' }] },
+  { id: 'mentor', label: 'Mentor', x: 1450, y: 960, people: [{ name: 'Dr. M. Ravichand', role: 'Mentor' }] },
   { id: 'convener', label: 'Convener', x: 440, y: 440, people: [COMMITTEE.convener] },
   { id: 'co-convener', label: 'Co-Convener', x: 1450, y: 440, people: [COMMITTEE.coConvener] },
   {
