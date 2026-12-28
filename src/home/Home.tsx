@@ -109,10 +109,14 @@ export default function Home() {
               />
             </div>
             <h1 className="h-crest">
+              <picture>
+              <source media="(max-width: 760px), (pointer: coarse) and (max-height: 760px)"
+                srcSet={intro && !entering ? 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%222%22%20height=%221%22/%3E' : siteHref('/images/japanese-v2/logo-620.webp')} />
               <img src="/images/japanese-v2/logo.webp"
                 srcSet={`${siteHref('/images/japanese-v2/logo-620.webp')} 620w, ${siteHref('/images/japanese-v2/logo.webp')} 1774w`}
                 sizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px"
                 width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority={intro && !entering ? 'low' : 'high'} />
+              </picture>
             </h1>
             <div className="h-date">
               <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>
@@ -180,8 +184,8 @@ export default function Home() {
           <div className="wrap h-fees-grid">
             <div className="sec-head">
               <span className="eyebrow">登 · Registration</span>
-              <h2 id="fees-h" className="h-lg">One pass, <span className="gold">every event</span></h2>
-              <p className="lede">The fee is per person. A pass covers the central events and the school competitions on the days it is valid.</p>
+              <h2 id="fees-h" className="h-lg">Choose your <span className="gold">festival pass</span></h2>
+              <p className="lede">The fee is per person. One day: ₹300 for up to 3 events. Two days: ₹500 for up to 5 events. Each event’s eligibility and team limits still apply.</p>
             </div>
             <div className="fee-cards">
               {FEES.map(f => (
