@@ -1,6 +1,6 @@
 /** Contact details supplied by the festival organiser for the public contact page. */
 export const STUDENT_CONTACTS = [
-  { name: 'Chara Teja K', phone: '6309095469' },
+  { name: 'Charan Teja K.', phone: '6309095469' },
   { name: 'Dinesh P', phone: '8143016000' },
   { name: 'Ipsitha P', phone: '9676583697' },
   { name: 'Karthikeya K', phone: '7671960701' },
