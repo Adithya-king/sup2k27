@@ -42,7 +42,7 @@ export function CentralEventsGrid({ compact = false, searchAll = false }: { comp
     {!grouped ? <ul className="ce-grid ce-grid-compact">
       {groups.flatMap(({ group, entries }) => entries.map((entry, i) => card(entry, group, i)))}
     </ul> : groups.map(({ group, entries }) => <div className="ce-group" key={group.id}>
-      <h3 className="h-md ce-group-title">{group.name} <span className="fineprint">· {entries.length} events</span></h3>
+      <h3 className="h-md ce-group-title">{group.name} <span className="fineprint">· {entries.length} {entries.length === 1 ? 'event' : 'events'}</span></h3>
       <ul className="ce-grid">
       {entries.map((entry, i) => card(entry, group, i))}
       </ul></div>)}
