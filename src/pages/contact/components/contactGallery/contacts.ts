@@ -29,7 +29,7 @@ const contacts: Contact[] = [
         imageURL: "/images/contact/avatar_teja.png"
     },
     {
-        name: "Chara Teja K",
+        name: "Charan Teja K.",
         role: "Team Member",
         phone: "+91 866 258 1699",
         email: "supragna2027@siddhartha.edu.in",
