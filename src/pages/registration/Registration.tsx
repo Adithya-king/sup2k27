@@ -56,10 +56,10 @@ export default function Registration() {
       title={sponsor ? <>Become a <span className="gold">sponsor</span></> : <>Get your <span className="gold">pass</span></>}
       lede={sponsor
         ? 'Put your brand in front of the festival. Talk to the team about sponsorship.'
-        : 'Rs. 300 for one day or Rs. 500 for both days. One pass covers central events and school competitions on the days it is valid. Each event’s eligibility and team limits still apply.'}>
+        : 'One-day pass: ₹300 for up to 3 events. Two-day pass: ₹500 for up to 5 events. Each event’s eligibility and team limits still apply.'}>
       <PageMetadata>
         <title>{`${sponsor ? 'Sponsorship' : 'Register'} | SUPRAGNA 2K27`}</title>
-        <meta name="description" content="Register for SUPRAGNA 2K27, 19 & 20 February 2027. Rs. 300 for one day, Rs. 500 for two days. Contact the team for sponsorship." />
+        <meta name="description" content="Register for SUPRAGNA 2K27, 19 & 20 February 2027. ₹300 for one day and up to 3 events; ₹500 for two days and up to 5 events. Contact the team for sponsorship." />
       </PageMetadata>
       <section className="sp-section rg">
         <div className="wrap no-print">
