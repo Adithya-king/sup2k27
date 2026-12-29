@@ -19,6 +19,8 @@ import Intro from '../intro/Intro';
 import { hasSeenIntro, markIntroSeen } from '../intro/entry';
 import { getDecorationQuality } from '../dragon/mobileQuality';
 
+const hiddenPresenter = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221%22%20height=%221%22/%3E';
+
 let introDone = false;
 
 function preloadDragon() {
@@ -44,6 +46,7 @@ export default function Home() {
   const [entering, setEntering] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
+  const deferPresenter = intro && !entering && getDecorationQuality() !== 'desktop';
 
   useEffect(() => {
     if (!intro) { rememberIntro(); return; }
@@ -94,7 +97,7 @@ export default function Home() {
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
           <div className="wrap h-hero-in" data-enter>
             <div className="h-presenter">
-              <img className="h-presenter-academy" src={academyLogo} width={147} height={192} alt="Siddhartha Academy of Higher Education, Vijayawada" />
+              <img className="h-presenter-academy" src={deferPresenter ? hiddenPresenter : academyLogo} width={147} height={192} alt="Siddhartha Academy of Higher Education, Vijayawada" />
               <p className="eyebrow">
                 <span>Siddhartha Academy of Higher Education</span>
                 <span className="h-presenter-note">(Deemed to be University u/s 3 of UGC Act, 1956)</span>
@@ -102,7 +105,7 @@ export default function Home() {
               </p>
               <img
                 className="h-presenter-jubilee"
-                src={jubileeLogo}
+                src={deferPresenter ? hiddenPresenter : jubileeLogo}
                 width={160}
                 height={160}
                 alt="Golden Jubilee 1977–2027"
