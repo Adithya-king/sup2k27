@@ -8,5 +8,5 @@ export default function FallbackTransition({ phase, onClosed, onOpened }: {
     if (phase === 'closing') onClosed?.();
     if (phase === 'opening') onOpened?.();
   }, [phase, onClosed, onOpened]);
-  return <div className="page-loading transition-fallback" role="status">Loading…</div>;
+  return <div className="page-loading transition-fallback" data-renderer-unavailable="true" role="status">Loading…</div>;
 }

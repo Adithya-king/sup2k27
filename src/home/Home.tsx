@@ -2,7 +2,8 @@ import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import jubileeLogo from '../assets/golden-jubilee-logo.webp';
 import academyLogo from '../assets/sahe-academy-mark.webp';
 import PageMetadata from '../site/PageMetadata';
-import { useEffect, useRef, useState } from 'react';
+import { SITE_ORIGIN } from '../site/origin';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
 import DragonTrail from '../dragon/LazyDragonTrail';
@@ -39,14 +40,25 @@ function rememberIntro() {
   } catch { /* The intro must still work if history writes are unavailable. */ }
 }
 
-export default function Home() {
+export default function Home({ entryAudio, entryCovered = false }: { entryAudio?: RefObject<HTMLAudioElement | null>; entryCovered?: boolean } = {}) {
   const go = useGo();
   const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
-  const [intro, setIntro] = useState(() => !introDone && !inApp && !hasSeenIntro(window.history.state));
+  const [intro, setIntro] = useState(() => !entryAudio && !introDone && !inApp && !hasSeenIntro(window.history.state));
   const [entering, setEntering] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(() => Boolean(entryAudio?.current && !entryAudio.current.paused));
+  const localAudio = useRef<HTMLAudioElement>(null);
+  const audio = entryAudio ?? localAudio;
   const deferPresenter = intro && !entering && getDecorationQuality() !== 'desktop';
+
+  useEffect(() => {
+    const element = entryAudio?.current;
+    if (!element) return;
+    const sync = () => setPlaying(!element.paused);
+    sync();
+    element.addEventListener('play', sync);
+    element.addEventListener('pause', sync);
+    return () => { element.removeEventListener('play', sync); element.removeEventListener('pause', sync); };
+  }, [entryAudio]);
 
   useEffect(() => {
     if (!intro) { rememberIntro(); return; }
@@ -78,11 +90,11 @@ export default function Home() {
             preloadDragon();
           }} onDone={() => setIntro(false)} />
       )}
-      <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>
-      <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />
+      <div inert={intro || entryCovered} style={intro && !entering ? { visibility: 'hidden' } : undefined}>
+      {!entryAudio && <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />}
       <div className="sp-ground" aria-hidden="true" />
-      <SakuraCanvas paused={intro && (!entering || getDecorationQuality() !== 'desktop')} />
-      {!intro && <DragonTrail />}
+      <SakuraCanvas paused={entryCovered || (intro && (!entering || getDecorationQuality() !== 'desktop'))} />
+      {!intro && !entryCovered && <DragonTrail />}
       <SiteNav />
 
       <main className="sp-page home" id="main" tabIndex={-1}>
@@ -92,7 +104,7 @@ export default function Home() {
           <meta itemProp="startDate" content="2027-02-19" />
           <meta itemProp="endDate" content="2027-02-20" />
           <meta itemProp="location" content="Siddhartha Academy of Higher Education, Vijayawada" />
-          <meta itemProp="url" content="https://supragna2k27.in/" />
+          <meta itemProp="url" content={`${SITE_ORIGIN}/`} />
           <div className="sun h-hero-sun" aria-hidden="true" />
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
           <div className="wrap h-hero-in" data-enter>

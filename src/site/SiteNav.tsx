@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NAV_LINKS, useGo, siteHref } from './nav';
+import { canonicalPath } from './origin';
 import './site.css';
 
 const LINKS = [...NAV_LINKS, { href: '/register', label: 'Register', kanji: '登' }];
@@ -9,6 +10,7 @@ export default function SiteNav() {
   const go = useGo(true);
   const goDirect = useGo();
   const { pathname } = useLocation();
+  const activePath = canonicalPath(pathname);
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -41,7 +43,7 @@ export default function SiteNav() {
         </button>
         <nav id="sn-primary" className="sn-direct" aria-label="Primary">
           {LINKS.map(link => (
-            <a key={link.href} href={siteHref(link.href)} onClick={e => { setMenuOpen(false); go(link.href)(e); }} aria-current={pathname === link.href ? 'page' : undefined}>
+            <a key={link.href} href={siteHref(link.href)} onClick={e => { setMenuOpen(false); go(link.href)(e); }} aria-current={activePath === link.href ? 'page' : undefined}>
               <span className="kanji" aria-hidden="true">{link.kanji}</span>
               <span>{link.label}</span>
             </a>

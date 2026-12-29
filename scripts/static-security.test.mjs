@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { META_CSP, RESPONSE_CSP } from '../src/security/policy.ts';
 
 const directives = value => Object.fromEntries(value.split(';').map(part=>part.trim().split(/\s+/)).filter(parts=>parts[0]).map(([name,...sources])=>[name,sources]));
@@ -49,11 +50,18 @@ test('brochure has a same-origin image preview for each page instead of a blocke
   assert(!/<iframe\b|<object\b|<embed\b/i.test(source));
   assert(source.includes('href={pdfFile}'));
   const pdf = await readFile('src/assets/Supragna2K27_Brochure.pdf');
-  assert.equal(createHash('sha256').update(pdf).digest('hex'), '686c19c9e069e3b4113d9a9ba7135edebb8f585fccd072f22bbd011a231cc6db', 'Regenerate the five preview pages if the official PDF changes');
+  const manifest = JSON.parse(await readFile('src/assets/brochure-preview/manifest.json', 'utf8'));
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), manifest.pdfSha256, 'Regenerate previews and their manifest after changing the PDF');
+  assert.deepEqual(pdf, await readFile('public/assets/Supragna2K27_Brochure.pdf'));
+  assert.equal(manifest.pages.length, 5);
   for (let page = 1; page <= 5; page++) {
     assert(source.includes(`brochure-preview/page-${page}.webp`));
     const image = await readFile(`src/assets/brochure-preview/page-${page}.webp`);
     assert.equal(image.toString('ascii', 0, 4), 'RIFF');
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    const entry = manifest.pages[page - 1];
+    assert.equal(createHash('sha256').update(image).digest('hex'), entry.sha256);
+    const metadata = await sharp(image).metadata();
+    assert.equal(metadata.width, entry.width); assert.equal(metadata.height, entry.height);
   }
 });

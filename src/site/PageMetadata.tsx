@@ -1,5 +1,6 @@
 import { Children, isValidElement, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { SITE_ORIGIN, canonicalPath } from './origin';
 
 const DESCRIPTION = 'The official website of SUPRAGNA2K27. The premier national-level techno-cultural and management festival of Siddhartha Academy of Higher Education (VRSEC).';
 
@@ -10,7 +11,7 @@ export default function PageMetadata({ children }: { children: ReactNode }) {
     // Static route shells serve crawlers; React owns metadata after mounting.
     document.querySelectorAll('[data-static-metadata]').forEach(node => node.remove());
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? DESCRIPTION;
-    const canonical = `https://supragna2k27.in${pathname.replace(/\/+$/, '') || '/'}`;
+    const canonical = `${SITE_ORIGIN}${canonicalPath(pathname)}`;
     for (const [selector, content] of [
       ['meta[property="og:title"]', document.title], ['meta[name="twitter:title"]', document.title],
       ['meta[property="og:description"]', description], ['meta[name="twitter:description"]', description],

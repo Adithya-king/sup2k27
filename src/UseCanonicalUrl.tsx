@@ -1,11 +1,12 @@
 // useCanonicalUrl.ts
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { SITE_ORIGIN, canonicalPath } from "./site/origin";
 
-const useCanonicalUrl = (baseUrl: string) => {
+const useCanonicalUrl = (baseUrl: string = SITE_ORIGIN) => {
   const location = useLocation();
   useEffect(() => {
-    const canonicalUrl = baseUrl + (location.pathname.replace(/\/+$/, '') || '/');
+    const canonicalUrl = baseUrl + canonicalPath(location.pathname);
 
     let canonicalLink: HTMLLinkElement | null = document.querySelector(
       "link[rel='canonical']"

@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { META_CSP } from './src/security/policy';
+import { readFileSync } from 'node:fs';
+const siteOrigin = JSON.parse(readFileSync(new URL('./site-origin.json', import.meta.url), 'utf8')).origin as string;
 
 const pages = process.env.GITHUB_PAGES === 'true';
 // Repository Pages needs its prefix; a Pages custom domain needs '/'.
@@ -10,6 +12,9 @@ const base = process.env.SITE_BASE || (pages ? '/supragna2k27-website/' : '/');
 export default defineConfig({
   base,
   plugins: [react(), {
+    name: 'official-site-origin',
+    transformIndexHtml(html) { return html.replaceAll('__SITE_ORIGIN__', siteOrigin); },
+  }, {
     name: 'production-content-security-policy',
     apply: 'build',
     transformIndexHtml() {
