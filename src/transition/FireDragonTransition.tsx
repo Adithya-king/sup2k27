@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Dragon3D } from '../dragon/dragon3d';
 import { Breath } from '../dragon/breath';
 import { transitionFlight } from './flight';
@@ -6,6 +6,7 @@ import { createFire } from './fire';
 import { mobileFlightStep, mobileTransitionWidth } from '../dragon/mobileFlight';
 import './transition.css';
 import { TITLES } from './titles';
+import { useRendererFallback } from './useRendererFallback';
 
 type Phase = 'idle' | 'closing' | 'waiting' | 'opening';
 
@@ -27,6 +28,8 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
   const state = useRef({ phase, start: performance.now(), elapsed: 0, done: false });
   const cb = useRef({ onClosed, onOpened });
   cb.current = { onClosed, onOpened };
+  const [unavailable, setUnavailable] = useState(false);
+  useRendererFallback(phase, unavailable, cb);
   const key = (targetPageRef.current ?? '').split('?')[0].replace(/^\/|\/$/g, '');
   const [kanji, label] = TITLES[key] ?? ['道', 'SUPRAGNA'];
 
@@ -37,7 +40,8 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
 
   useEffect(() => {
     const fc = fireCv.current!, dc = dragonCv.current!;
-    const ctx = dc.getContext('2d')!;
+    const ctx = dc.getContext('2d');
+    if (!ctx) { root.current?.classList.add('no-gl'); root.current?.setAttribute('data-renderer-unavailable', 'true'); setUnavailable(true); return; }
     const d3 = Dragon3D.tryFor(glCv.current!);
     let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
     let flight: ReturnType<typeof transitionFlight> | null = null;

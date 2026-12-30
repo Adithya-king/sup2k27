@@ -1,6 +1,7 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { prepareMobileTransition, playbackFrame } from './mobilePlayback';
 import { Breath } from '../dragon/breath';
+import { useRendererFallback } from './useRendererFallback';
 import './transition.css';
 import { TITLES } from './titles';
 
@@ -11,22 +12,38 @@ export default function MobileTransition({ phase, onClosed, onOpened, targetPage
 }) {
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), fireCanvas = useRef<HTMLCanvasElement>(null);
   const callbacks = useRef({ onClosed, onOpened }); callbacks.current = { onClosed, onOpened };
+  const [unavailable, setUnavailable] = useState(false);
+  useRendererFallback(phase, unavailable, callbacks);
   const state = useRef({ phase, start: performance.now(), done: false });
   useEffect(() => { state.current = { phase, start: performance.now(), done: false }; }, [phase]);
   useEffect(() => {
-    const cv = canvas.current!, fc = fireCanvas.current!, ctx = cv.getContext('2d')!;
+    const cv = canvas.current!, fc = fireCanvas.current!, ctx = cv.getContext('2d'), fireContext = fc.getContext('2d');
+    if (!ctx || !fireContext) { root.current?.classList.add('no-gl'); root.current?.setAttribute('data-renderer-unavailable', 'true'); setUnavailable(true); return; }
     let width = 0, height = 0, raf = 0, last = performance.now(), disposed = false;
     let warmed = false;
     let playback: Awaited<ReturnType<typeof prepareMobileTransition>> | undefined;
-    void prepareMobileTransition().then(result => { if (!disposed) playback = result; }).catch(() => { root.current?.classList.add('no-gl'); });
+    let orientation = '', request = 0;
+    const prepare = () => {
+      const next = width > height ? 'landscape' : 'portrait';
+      if (orientation === next) return;
+      orientation = next;
+      const current = ++request;
+      void prepareMobileTransition().then(result => {
+        if (disposed || current !== request) return;
+        playback = result; warmed = false;
+        root.current?.setAttribute('data-playback-orientation', next);
+        root.current?.classList.remove('no-gl');
+      }).catch(() => { if (!disposed && current === request) root.current?.classList.add('no-gl'); });
+    };
     const resize = () => {
       width = cv.clientWidth; height = cv.clientHeight;
       if (cv.width !== width) cv.width = width;
       if (cv.height !== height) cv.height = height;
       fc.width = Math.max(1, Math.round(width * 0.25)); fc.height = Math.max(1, Math.round(height * 0.25));
+      prepare();
     };
     resize(); const observer = new ResizeObserver(resize); observer.observe(cv);
-    const fireContext = fc.getContext('2d')!, breath = new Breath();
+    const breath = new Breath();
     const frame = (now: number) => {
       const st = state.current, dt = Math.min(.05, (now - last) / 1000); last = now;
       // Wall time prevents a slow frame from stretching the crossing into a multi-second pause.

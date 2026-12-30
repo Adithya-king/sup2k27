@@ -32,6 +32,7 @@
 /* Mobile text is immediately readable; the decorative gate/sun still animate. */
 @media (max-width: 760px), (pointer: coarse) and (max-height: 760px) {
   .in-copy > * { animation: none; }
+  .in { transition: opacity 250ms var(--ease-out) 350ms; }
 }
 @media (max-width: 640px) {
   .in-vertical { display: none; }

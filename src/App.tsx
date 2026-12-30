@@ -1,6 +1,7 @@
 import { resetScrollPosition } from './utils/scrollController';
 import { recordVisit } from './data/viewCounter';
 import PageMetadata from './site/PageMetadata';
+import PageBoundary from './site/PageBoundary';
 import { phoneTransition, prepareMobileTransition, releaseMobileTransition } from './transition/mobilePlayback';
 import { getDecorationQuality, subscribeDecorationQuality } from './dragon/mobileQuality';
 import FallbackTransition from './transition/FallbackTransition';
@@ -13,7 +14,7 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
   return null;
 }
 
-const Homepage = lazy(() => import("./home/Home"));
+const Homepage = lazy(() => phoneTransition() ? import("./home/MobileHome") : import("./home/Home"));
 const Registration = lazy(() => import("./pages/registration/Registration"));
 const PhonePageTransition = lazy(() => import("./transition/MobileTransition").catch(() => ({ default: FallbackTransition })));
 const DesktopPageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
@@ -91,7 +92,7 @@ export default function App() {
   const quality = useSyncExternalStore(subscribeDecorationQuality, getDecorationQuality);
   const lite = quality === 'lite' || quality === 'static';
   const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
-  useCanonicalUrl("https://supragna2k27.in");
+  useCanonicalUrl();
   useEffect(() => {
     // Mobile sprite sheets are decoded only when a full-quality navigation begins.
     // Avoid allocating tens of MB and competing with the initial page/intro.
@@ -115,10 +116,28 @@ export default function App() {
   const [doorPLPercentageLoaded, setDoorPLPercentageLoaded] =
     useState<number>(0);
 
+  const phaseRef = useRef(doorPhase);
+  phaseRef.current = doorPhase;
   const isPreloading = false;
   const nextRoute = useRef<string | null>(null);
   const handingOff = useRef(false);
   const navigationRequest = useRef(0);
+
+  useEffect(() => {
+    const cancelForHistory = () => {
+      if (phaseRef.current === 'idle') return;
+      // Back/Forward is a new navigation intent, including while a download awaits.
+      navigationRequest.current++;
+      handingOff.current = false;
+      nextRoute.current = null;
+      phaseRef.current = 'idle';
+      setDoorPhase('idle');
+      setDoorPLPercentageLoaded(0);
+      setRouteError(false);
+    };
+    window.addEventListener('popstate', cancelForHistory);
+    return () => window.removeEventListener('popstate', cancelForHistory);
+  }, []);
 
   const revealDestination = useCallback((route: string) => {
     if (!handingOff.current || route !== nextRoute.current) return;
@@ -132,15 +151,18 @@ export default function App() {
   const handleDoorsClosed = useCallback(async () => {
     const target = nextRoute.current;
     if (!target) return;
+    const request = navigationRequest.current;
     setDoorPhase("waiting");
     try {
       await Promise.all([
         preloadRoute(target),
         // Decode phone playback or load the desktop model before the visible exit flight.
-        phoneTransition() ? prepareMobileTransition().catch(() => {}) : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
+        document.querySelector('[data-renderer-unavailable="true"], .tx [data-dragon-state="unavailable"]') ? Promise.resolve() : phoneTransition() ? prepareMobileTransition().catch(() => {}) : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
       ]);
+      if (request !== navigationRequest.current || nextRoute.current !== target) return;
       setDoorPhase("opening");
     } catch {
+      if (request !== navigationRequest.current || nextRoute.current !== target) return;
       setRouteError(true);
       setDoorPhase("opening");
     }
@@ -159,6 +181,22 @@ export default function App() {
     nextRoute.current = null;
     setDoorPLPercentageLoaded(0);
   }, [navigate, routeError]);
+
+  // Secondary safety net only: renderer fallbacks normally complete immediately.
+  useEffect(() => {
+    if (doorPhase === 'idle') return;
+    const request = navigationRequest.current;
+    const timer = window.setTimeout(() => {
+      if (request !== navigationRequest.current || phaseRef.current !== doorPhase) return;
+      navigationRequest.current++;
+      handingOff.current = false;
+      nextRoute.current = null;
+      setDoorPhase('idle');
+      setDoorPLPercentageLoaded(0);
+      setRouteError(true);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [doorPhase]);
 
   const goToPage = (path: string, { transition = false }: { transition?: boolean } = {}) => {
     const cleanPath = path.split("?")[0];
@@ -194,6 +232,12 @@ export default function App() {
         percentageLoaded={doorPLPercentageLoaded}
         targetPageRef={nextRoute}
       /></Suspense>}
+      <PageBoundary path={`${location.pathname}${location.search}`} onError={() => {
+        navigationRequest.current++;
+        handingOff.current = false;
+        nextRoute.current = null;
+        setDoorPhase('idle');
+      }}>
       <Suspense fallback={<PageMetadata><title>SUPRAGNA2K27</title><div className="page-loading" role="status">Loading…</div></PageMetadata>}>
       <h1 style={{ display: "none" }}>SUPRAGNA2K27</h1>
 
@@ -312,6 +356,7 @@ export default function App() {
       {!isPreloading && currentPage === "mediaPartners" && <MediaPatners />}
       <RouteReady route={location.pathname + location.search} onReady={revealDestination} />
     </Suspense>
+    </PageBoundary>
     </navContext.Provider>
   );
 }

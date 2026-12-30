@@ -7,6 +7,7 @@ import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
 import { scrollBodyLength } from './spineLength';
 import { FrameBudget } from './frameBudget';
 import type { Mouth } from './draw';
+import { ownActorMaterials } from './ownedMaterials';
 
 export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
@@ -37,6 +38,7 @@ export class Dragon3D {
   visible = false;
   private actor?: THREE.Object3D;
   private pose?: RyuPose;
+  private releaseMaterials?: () => void;
   private points: P3[] = [];
   private width = 40;
   private flight = false;
@@ -90,6 +92,7 @@ export class Dragon3D {
     if (loadModel) void loadDragon().then(source => {
       if (this.disposed) return;
       this.actor = clone(source.scene);
+      this.releaseMaterials = ownActorMaterials(this.actor);
       this.actor.traverse(node => { if (node instanceof THREE.Mesh) node.frustumCulled = false; });
       this.scene.add(this.actor);
       this.pose = new RyuPose(this.actor, source.animations);
@@ -170,6 +173,7 @@ export class Dragon3D {
       canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
       this.motionQuery.removeEventListener('change', this.onMotionChange);
       this.actor?.traverse(node => { if (node instanceof THREE.SkinnedMesh) node.skeleton.dispose(); });
+      this.releaseMaterials?.();
       // Geometry, materials and source textures remain shared between routes.
       this.environment.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
     }, 0);
